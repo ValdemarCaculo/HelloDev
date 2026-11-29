@@ -740,7 +740,7 @@ export const exercises = [
     examples: [],
     starter: '<style>\n  /* a tua regra .destaque */\n  \n</style>\n\n<p>Texto normal.</p>\n<p>Este parágrafo devia ter destaque.</p>\n',
     solution:
-      '<style>\n  .destaque {\n    color: #10130a;\n    background: #c8f25a;\n    padding: 8px 12px;\n    border-radius: 6px;\n  }\n</style>\n\n<p>Texto normal.</p>\n<p class="destaque">Este parágrafo devia ter destaque.</p>\n',
+      '<style>\n  .destaque {\n    color: #04111f;\n    background: #7cc8ff;\n    padding: 8px 12px;\n    border-radius: 6px;\n  }\n</style>\n\n<p>Texto normal.</p>\n<p class="destaque">Este parágrafo devia ter destaque.</p>\n',
     explanation: ['O ponto (`.`) seleciona por classe. A mesma classe pode ser reutilizada em vários elementos — por isso é preferível a estilos inline.'],
     hints: ['`.destaque { color: ...; padding: ...; }`'],
     tests: [

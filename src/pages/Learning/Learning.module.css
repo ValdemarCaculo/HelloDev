@@ -290,8 +290,8 @@
   gap: 6px;
   padding: 18px 20px;
   border-radius: 12px;
-  border: 1px solid rgba(230, 215, 163, 0.25);
-  background: rgba(230, 215, 163, 0.05);
+  border: 1px solid rgba(124, 200, 255, 0.25);
+  background: rgba(124, 200, 255, 0.05);
 }
 
 .sourceNote {
@@ -473,7 +473,7 @@
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(6, 7, 5, 0.7);
+  background: var(--overlay);
   animation: fade 160ms var(--ease-out) both;
 }
 

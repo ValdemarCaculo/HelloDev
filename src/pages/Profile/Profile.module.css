@@ -59,7 +59,7 @@
   height: 36px;
   border-radius: var(--r);
   background: var(--c);
-  color: var(--accent-ink);
+  color: var(--avatar-ink);
   cursor: pointer;
   outline: 2px solid transparent;
   outline-offset: 2px;

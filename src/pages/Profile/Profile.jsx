@@ -229,6 +229,13 @@ export default function Profile() {
           </div>
           <div className={s.pref}>
             <div>
+              <strong>Tema</strong>
+              <p>"Do sistema" acompanha o modo claro ou escuro do teu dispositivo.</p>
+            </div>
+            <Segmented label="Tema" value={state.prefs.theme} onChange={(v) => updatePrefs({ theme: v })} options={[{ value: 'system', label: 'Do sistema' }, { value: 'light', label: 'Claro' }, { value: 'dark', label: 'Escuro' }]} />
+          </div>
+          <div className={s.pref}>
+            <div>
               <strong>Movimento</strong>
               <p>"Reduzido" desativa animações e transições, mesmo que o sistema não o peça.</p>
             </div>

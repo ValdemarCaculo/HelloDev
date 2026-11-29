@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { Flame, Menu, X, Zap } from 'lucide-react'
+import { Flame, Menu, Moon, Sun, X, Zap } from 'lucide-react'
 import Logo from './Logo'
-import { Avatar, Button, Tooltip } from '../ui'
+import { Avatar, Button, IconButton, Tooltip } from '../ui'
 import { useProgress } from '../../context/ProgressContext'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 import styles from './Navbar.module.css'
 
 const LINKS = [
@@ -14,7 +15,10 @@ const LINKS = [
 ]
 
 export default function Navbar() {
-  const { state, stats } = useProgress()
+  const { state, stats, updatePrefs } = useProgress()
+  const systemLight = useMediaQuery('(prefers-color-scheme: light)')
+  const theme = state.prefs.theme === 'system' ? (systemLight ? 'light' : 'dark') : state.prefs.theme
+  const nextTheme = theme === 'light' ? 'dark' : 'light'
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
@@ -46,6 +50,9 @@ export default function Navbar() {
           ))}
         </nav>
         <div className={styles.right}>
+          <IconButton label={nextTheme === 'light' ? 'Mudar para modo claro' : 'Mudar para modo escuro'} side="bottom" className={styles.themeBtn} onClick={() => updatePrefs({ theme: nextTheme })}>
+            {theme === 'light' ? <Moon size={17} aria-hidden /> : <Sun size={17} aria-hidden />}
+          </IconButton>
           {hasProgress ? (
             <>
               <Tooltip text={`${stats.streak} dia${stats.streak === 1 ? '' : 's'} seguidos`} side="bottom">

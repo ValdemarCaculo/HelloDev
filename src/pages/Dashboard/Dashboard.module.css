@@ -86,7 +86,7 @@
   border: 1px solid var(--accent-line);
   border-radius: 14px;
   background:
-    radial-gradient(120% 140% at 100% 0%, rgba(200, 242, 90, 0.08), transparent 50%),
+    radial-gradient(120% 140% at 100% 0%, var(--glow), transparent 50%),
     var(--surface);
 }
 

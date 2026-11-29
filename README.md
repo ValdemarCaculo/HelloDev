@@ -44,7 +44,8 @@ Regras aplicadas: o conteúdo externo está sempre identificado (autor, tipo e d
 
 ## Design
 
-- Direção visual: uma ferramenta de desenvolvimento com ar editorial. Base carvão quente, **um só acento** (lima terminal `#c8f25a`) para ações, progresso e foco. Tipografia Geist + Geist Mono. Raios pequenos e o código como elemento visual principal.
+- Direção visual: uma ferramenta de desenvolvimento com ar editorial. Paleta azul escuro, azul claro e branco: fundo azul escuro (`#071426`), texto branco e **um só acento** azul claro (`#7cc8ff`) para ações, progresso e foco.
+- **Modo claro e escuro:** botão na navbar e opção "Tema" no perfil (Do sistema / Claro / Escuro). No modo claro, o fundo é branco-azulado, o texto azul escuro, e o acento de ação escurece para `#0b6bcb` para manter contraste AA; o azul claro fica nas superfícies de destaque. Um script no `index.html` aplica o tema antes do primeiro render, para não haver flash. Tipografia Geist + Geist Mono. Raios pequenos e o código como elemento visual principal.
 - As listas são linhas fáceis de percorrer, não cartões iguais. Há hierarquia entre o curso em destaque e os secundários.
 - A Taste Skill (`design-taste-frontend`) foi lida a partir do repositório e aplicada: sem fade-in em cada secção, o herói entra uma vez, os cartões levantam 2px ao passar o rato, no máximo duas ações no herói, botões com verbo + objeto, nada de violeta, margens iguais dos dois lados, alvos de toque de pelo menos 44px, skip link e anéis de foco, e nenhum número inventado (os números do herói são calculados a partir dos dados).
 - **React Bits:** adaptei três componentes (Spotlight Card, Count Up e a ideia do Click Spark), reescritos sem dependências e a respeitar o movimento reduzido. Estão em `src/components/reactbits/`.

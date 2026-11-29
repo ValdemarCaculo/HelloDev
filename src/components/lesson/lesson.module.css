@@ -237,7 +237,7 @@
   border: 1px solid var(--line-strong);
   border-radius: 12px;
   background:
-    radial-gradient(circle at 15% 50%, rgba(200, 242, 90, 0.07), transparent 40%),
+    radial-gradient(circle at 15% 50%, rgba(124, 200, 255, 0.07), transparent 40%),
     var(--surface);
   text-align: left;
   transition: border-color var(--t);

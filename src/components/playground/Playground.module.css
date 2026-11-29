@@ -225,8 +225,8 @@
 }
 
 .kbdHint kbd {
-  background: rgba(0, 0, 0, 0.12);
-  border-color: rgba(0, 0, 0, 0.2);
+  background: var(--kbd-on-accent);
+  border-color: transparent;
   color: var(--accent-ink);
 }
 
@@ -521,7 +521,7 @@
 }
 
 .option:hover {
-  border-color: #4a5146;
+  border-color: var(--line-hover);
 }
 
 .option input {

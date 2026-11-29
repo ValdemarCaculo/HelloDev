@@ -261,7 +261,7 @@ export const lessons = {
     duration: 9,
     blocks: [
       { t: 'lead', text: 'CSS descreve a apresentação. Cada regra tem um seletor (a quem se aplica) e declarações (o que muda).' },
-      { t: 'code', lang: 'css', title: 'estilos.css', code: '/* seletor   { propriedade: valor; } */\np         { line-height: 1.6; }\n.destaque { color: #c8f25a; }\n#topo     { position: sticky; }' },
+      { t: 'code', lang: 'css', title: 'estilos.css', code: '/* seletor   { propriedade: valor; } */\np         { line-height: 1.6; }\n.destaque { color: #7cc8ff; }\n#topo     { position: sticky; }' },
       { t: 'list', items: ['`p` — todos os parágrafos (tipo)', '`.destaque` — elementos com essa classe', '`#topo` — o elemento com esse id (único)'] },
       { t: 'h', text: 'A cascata' },
       { t: 'p', text: 'Quando várias regras se aplicam ao mesmo elemento, ganha a mais **específica**; em empate, ganha a última. Classes são mais específicas que tipos, e ids mais que classes.' },

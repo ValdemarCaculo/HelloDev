@@ -1,27 +1,27 @@
 /*
   Hello Dev — design tokens
-  Direção: ferramenta de desenvolvimento editorial. Base carvão quente,
-  um único acento (lima terminal) reservado a ação, progresso e foco.
+  Direção: ferramenta de desenvolvimento editorial. Base azul escuro,
+  texto branco e um único acento (azul claro) reservado a ação, progresso e foco.
 */
 :root {
   /* Cor */
-  --bg: #0c0d0b;
-  --bg-raised: #10120f;
-  --surface: #151714;
-  --surface-2: #1b1e1a;
-  --surface-3: #232721;
-  --line: #252924;
-  --line-strong: #353a33;
+  --bg: #071426;
+  --bg-raised: #0a1a30;
+  --surface: #0d2039;
+  --surface-2: #122a47;
+  --surface-3: #193556;
+  --line: #1b3354;
+  --line-strong: #2a4a73;
 
-  --text: #edefe8;
-  --text-2: #a5aa9f;
-  --text-3: #71766c;
+  --text: #f5f9ff;
+  --text-2: #a9bdd8;
+  --text-3: #7f97b8;
 
-  --accent: #c8f25a;
-  --accent-strong: #d8ff6e;
-  --accent-ink: #10130a;
-  --accent-soft: rgba(200, 242, 90, 0.1);
-  --accent-line: rgba(200, 242, 90, 0.32);
+  --accent: #7cc8ff;
+  --accent-strong: #a6dbff;
+  --accent-ink: #04111f;
+  --accent-soft: rgba(124, 200, 255, 0.1);
+  --accent-line: rgba(124, 200, 255, 0.32);
 
   --danger: #ff7a68;
   --danger-soft: rgba(255, 122, 104, 0.1);
@@ -29,14 +29,14 @@
   --warn-soft: rgba(242, 193, 78, 0.1);
 
   /* Sintaxe */
-  --syn-keyword: #c8f25a;
-  --syn-string: #e6d7a3;
-  --syn-number: #f0a868;
-  --syn-comment: #6b7066;
-  --syn-fn: #f4f6ef;
-  --syn-prop: #b6c2ad;
-  --syn-tag: #9fd3c7;
-  --syn-punct: #8a8f84;
+  --syn-keyword: #7cc8ff;
+  --syn-string: #c6e4ff;
+  --syn-number: #9fb4ff;
+  --syn-comment: #6a84a6;
+  --syn-fn: #ffffff;
+  --syn-prop: #b3c8e3;
+  --syn-tag: #8fdcf5;
+  --syn-punct: #7d93b0;
 
   /* Tipografia */
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -89,8 +89,74 @@
   --t: 200ms;
   --t-slow: 360ms;
 
+  /* Valores que mudam com o tema */
+  color-scheme: dark;
+  --avatar-ink: #04111f;
+  --nav-bg: rgba(7, 20, 38, 0.75);
+  --overlay: rgba(2, 9, 20, 0.72);
+  --line-hover: #2f5280;
+  --editor-active: rgba(124, 200, 255, 0.04);
+  --editor-sel: rgba(124, 200, 255, 0.2);
+  --editor-bracket: rgba(124, 200, 255, 0.14);
+  --editor-bracket-line: rgba(124, 200, 255, 0.45);
+  --glow: rgba(124, 200, 255, 0.08);
+  --kbd-on-accent: rgba(0, 0, 0, 0.12);
+  --shadow-hero: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+
   --shadow-pop: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -12px rgba(0, 0, 0, 0.6);
   --nav-h: 60px;
+}
+
+/*
+  Tema claro: fundo branco/azul muito claro, texto azul escuro.
+  O azul claro (#7cc8ff) fica nas superfícies de destaque; o acento de ação
+  escurece para #0b6bcb, porque azul claro sobre branco não tem contraste legível.
+*/
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f9ff;
+  --bg-raised: #edf4fc;
+  --surface: #ffffff;
+  --surface-2: #eef4fb;
+  --surface-3: #e2ecf8;
+  --line: #d6e2f1;
+  --line-strong: #b9cbe3;
+  --line-hover: #8fb0d8;
+
+  --text: #071a33;
+  --text-2: #3a5374;
+  --text-3: #566d8c;
+
+  --accent: #0b6bcb;
+  --accent-strong: #0a5bb0;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(124, 200, 255, 0.2);
+  --accent-line: rgba(11, 107, 203, 0.35);
+
+  --danger: #c0392b;
+  --danger-soft: rgba(192, 57, 43, 0.08);
+  --warn: #8a5a00;
+  --warn-soft: rgba(242, 193, 78, 0.16);
+
+  --syn-keyword: #0a5ab8;
+  --syn-string: #1d6a8f;
+  --syn-number: #4b3fc4;
+  --syn-comment: #576e8b;
+  --syn-fn: #071a33;
+  --syn-prop: #2f4b72;
+  --syn-tag: #0b6f9e;
+  --syn-punct: #566d8c;
+
+  --nav-bg: rgba(245, 249, 255, 0.8);
+  --overlay: rgba(7, 26, 51, 0.36);
+  --editor-active: rgba(11, 107, 203, 0.05);
+  --editor-sel: rgba(124, 200, 255, 0.35);
+  --editor-bracket: rgba(124, 200, 255, 0.3);
+  --editor-bracket-line: rgba(11, 107, 203, 0.45);
+  --glow: rgba(124, 200, 255, 0.22);
+  --kbd-on-accent: rgba(255, 255, 255, 0.16);
+  --shadow-hero: 0 0 0 1px rgba(7, 26, 51, 0.06), 0 30px 60px -30px rgba(7, 26, 51, 0.25);
+  --shadow-pop: 0 1px 2px rgba(7, 26, 51, 0.06), 0 18px 40px -16px rgba(7, 26, 51, 0.22);
 }
 
 [data-motion='reduced'] {

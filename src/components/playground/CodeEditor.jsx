@@ -15,15 +15,14 @@ const theme = EditorView.theme(
     '.cm-line': { padding: '0 16px 0 8px' },
     '.cm-gutters': { backgroundColor: 'transparent', border: 'none', color: 'var(--text-3)', paddingLeft: '8px' },
     '.cm-lineNumbers .cm-gutterElement': { minWidth: '28px', padding: '0 8px 0 0' },
-    '.cm-activeLine': { backgroundColor: 'rgba(255,255,255,0.025)' },
+    '.cm-activeLine': { backgroundColor: 'var(--editor-active)' },
     '.cm-activeLineGutter': { backgroundColor: 'transparent', color: 'var(--text-2)' },
     '.cm-cursor': { borderLeftColor: 'var(--accent)', borderLeftWidth: '2px' },
-    '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection': { backgroundColor: 'rgba(200,242,90,0.18) !important' },
-    '.cm-matchingBracket': { backgroundColor: 'rgba(200,242,90,0.14)', outline: '1px solid rgba(200,242,90,0.4)' },
+    '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection': { backgroundColor: 'var(--editor-sel) !important' },
+    '.cm-matchingBracket': { backgroundColor: 'var(--editor-bracket)', outline: '1px solid var(--editor-bracket-line)' },
     '.cm-placeholder': { color: 'var(--text-3)' },
     '.cm-scroller': { overflow: 'auto' },
   },
-  { dark: true },
 )
 
 const langFor = (l) => (l === 'html' ? html() : javascript())

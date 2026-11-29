@@ -6,7 +6,6 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  color-scheme: dark;
   scroll-padding-top: calc(var(--nav-h) + 16px);
 }
 

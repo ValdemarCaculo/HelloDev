@@ -304,7 +304,7 @@ export function Field({ label, hint, error, id, ...input }) {
 }
 
 /* ───────── Avatar ───────── */
-export const AVATAR_COLORS = ['#c8f25a', '#9fd3c7', '#e6d7a3', '#f0a868', '#b6c2ad', '#edefe8']
+export const AVATAR_COLORS = ['#7cc8ff', '#a6dbff', '#4fa8e8', '#cfe8ff', '#8fb8e8', '#ffffff']
 
 export function Avatar({ name = '', color = 0, size = 32 }) {
   const initials =

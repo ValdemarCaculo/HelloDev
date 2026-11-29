@@ -3,7 +3,7 @@
   top: 0;
   z-index: 80;
   height: var(--nav-h);
-  background: rgba(12, 13, 11, 0.7);
+  background: var(--nav-bg);
   backdrop-filter: saturate(140%) blur(12px);
   -webkit-backdrop-filter: saturate(140%) blur(12px);
   border-bottom: 1px solid transparent;
@@ -175,5 +175,17 @@
 @media (max-width: 420px) {
   .cta {
     display: none;
+  }
+}
+
+.themeBtn {
+  width: 40px;
+  height: 40px;
+}
+
+@media (hover: none) {
+  .themeBtn {
+    width: 44px;
+    height: 44px;
   }
 }

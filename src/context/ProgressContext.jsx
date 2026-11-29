@@ -25,7 +25,7 @@ export const initialState = {
   days: {},
   xp: 0,
   unlocked: {},
-  prefs: { editorFontSize: 14, motion: 'system', hints: true, weeklyGoal: 120 },
+  prefs: { editorFontSize: 14, motion: 'system', theme: 'system', hints: true, weeklyGoal: 120 },
 }
 
 function load() {
@@ -170,6 +170,20 @@ export function ProgressProvider({ children }) {
     else delete el.dataset.motion
     el.style.setProperty('--editor-fs', `${state.prefs.editorFontSize}px`)
   }, [state.prefs.motion, state.prefs.editorFontSize])
+
+  /* Tema: 'system' segue o sistema operativo e reage a mudanças em tempo real */
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: light)')
+    const apply = () => {
+      const t = state.prefs.theme === 'system' ? (mq.matches ? 'light' : 'dark') : state.prefs.theme
+      document.documentElement.dataset.theme = t
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'light' ? '#f5f9ff' : '#071426')
+    }
+    apply()
+    if (state.prefs.theme !== 'system') return
+    mq.addEventListener('change', apply)
+    return () => mq.removeEventListener('change', apply)
+  }, [state.prefs.theme])
 
   const actions = useMemo(
     () => ({
