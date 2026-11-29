@@ -1,0 +1,100 @@
+/*
+  Hello Dev — design tokens
+  Direção: ferramenta de desenvolvimento editorial. Base carvão quente,
+  um único acento (lima terminal) reservado a ação, progresso e foco.
+*/
+:root {
+  /* Cor */
+  --bg: #0c0d0b;
+  --bg-raised: #10120f;
+  --surface: #151714;
+  --surface-2: #1b1e1a;
+  --surface-3: #232721;
+  --line: #252924;
+  --line-strong: #353a33;
+
+  --text: #edefe8;
+  --text-2: #a5aa9f;
+  --text-3: #71766c;
+
+  --accent: #c8f25a;
+  --accent-strong: #d8ff6e;
+  --accent-ink: #10130a;
+  --accent-soft: rgba(200, 242, 90, 0.1);
+  --accent-line: rgba(200, 242, 90, 0.32);
+
+  --danger: #ff7a68;
+  --danger-soft: rgba(255, 122, 104, 0.1);
+  --warn: #f2c14e;
+  --warn-soft: rgba(242, 193, 78, 0.1);
+
+  /* Sintaxe */
+  --syn-keyword: #c8f25a;
+  --syn-string: #e6d7a3;
+  --syn-number: #f0a868;
+  --syn-comment: #6b7066;
+  --syn-fn: #f4f6ef;
+  --syn-prop: #b6c2ad;
+  --syn-tag: #9fd3c7;
+  --syn-punct: #8a8f84;
+
+  /* Tipografia */
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --fs-display: clamp(2.4rem, 1.6rem + 3vw, 3.8rem);
+  --fs-h1: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --fs-h2: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);
+  --fs-h3: 1.25rem;
+  --fs-h4: 1.0625rem;
+  --fs-body: 1rem;
+  --fs-lesson: 1.0625rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
+  --fs-label: 0.6875rem;
+
+  --lh-tight: 1.04;
+  --lh-snug: 1.25;
+  --lh-body: 1.6;
+
+  /* Espaço (base 4) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+  --s-32: 128px;
+
+  --gutter: clamp(20px, 4vw, 48px);
+  --max: 1240px;
+  --max-read: 70ch;
+
+  /* Forma */
+  --r-sm: 4px;
+  --r: 6px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 120ms;
+  --t: 200ms;
+  --t-slow: 360ms;
+
+  --shadow-pop: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+  --nav-h: 60px;
+}
+
+[data-motion='reduced'] {
+  --t-fast: 0ms;
+  --t: 0ms;
+  --t-slow: 0ms;
+}

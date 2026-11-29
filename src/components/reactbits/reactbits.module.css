@@ -1,0 +1,57 @@
+/* Sparks */
+.sparks {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.sparks span {
+  position: absolute;
+  left: -1px;
+  top: -9px;
+  width: 2px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: 1px 9px;
+  transform: rotate(var(--a)) translateY(0);
+  animation: spark 560ms var(--ease-out) forwards;
+}
+
+@keyframes spark {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(-14px) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(-40px) scaleY(0.2);
+  }
+}
+
+/* Spotlight */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(200, 242, 90, 0.07), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--t-slow) var(--ease-out);
+  pointer-events: none;
+}
+
+.spotlight:hover::before {
+  opacity: 1;
+}
