@@ -11,7 +11,7 @@ export default function MainLayout() {
         Saltar para o conteúdo
       </a>
       <Navbar />
-      <main id="conteudo" tabIndex={-1} style={{ outline: 'none', minHeight: 'calc(100dvh - var(--nav-h))' }}>
+      <main id="conteudo" tabIndex={-1} className="min-h-[calc(100svh-var(--nav-h))] outline-none">
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>

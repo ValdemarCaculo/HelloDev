@@ -44,18 +44,23 @@ Regras aplicadas: o conteúdo externo está sempre identificado (autor, tipo e d
 
 ## Design
 
-- Direção visual: uma ferramenta de desenvolvimento com ar editorial. Paleta azul escuro, azul claro e branco: fundo azul escuro (`#071426`), texto branco e **um só acento** azul claro (`#7cc8ff`) para ações, progresso e foco.
-- **Modo claro e escuro:** botão na navbar e opção "Tema" no perfil (Do sistema / Claro / Escuro). No modo claro, o fundo é branco-azulado, o texto azul escuro, e o acento de ação escurece para `#0b6bcb` para manter contraste AA; o azul claro fica nas superfícies de destaque. Um script no `index.html` aplica o tema antes do primeiro render, para não haver flash. Tipografia Geist + Geist Mono. Raios pequenos e o código como elemento visual principal.
-- As listas são linhas fáceis de percorrer, não cartões iguais. Há hierarquia entre o curso em destaque e os secundários.
-- A Taste Skill (`design-taste-frontend`) foi lida a partir do repositório e aplicada: sem fade-in em cada secção, o herói entra uma vez, os cartões levantam 2px ao passar o rato, no máximo duas ações no herói, botões com verbo + objeto, nada de violeta, margens iguais dos dois lados, alvos de toque de pelo menos 44px, skip link e anéis de foco, e nenhum número inventado (os números do herói são calculados a partir dos dados).
-- **React Bits:** adaptei três componentes (Spotlight Card, Count Up e a ideia do Click Spark), reescritos sem dependências e a respeitar o movimento reduzido. Estão em `src/components/reactbits/`.
-- **Transições:** transições entre páginas com a View Transitions API nativa (`viewTransition` do React Router) e tokens de movimento em CSS. Não acrescentei nenhuma dependência do transitions.dev. `prefers-reduced-motion` é respeitado, e há também uma opção "Reduzido" no perfil.
+Construído com as referências indicadas, usadas como bibliotecas e não reescritas à mão:
+
+- **shadcn/ui + Tailwind CSS v4.** Base de toda a UI (`src/components/ui/*.jsx`: button, dialog, sheet, select, tooltip, checkbox, progress, etc.). Os tokens estão em `src/styles/index.css` (paleta azul escuro, azul claro e branco, com modo claro e escuro). `src/components/ui/index.jsx` junta-os nas primitivas que as páginas usam.
+- **React Bits** (instalado pelo registo oficial, `npx shadcn add https://reactbits.dev/r/<Nome>-JS-TW`), em `src/components/reactbits/`:
+  - `FaultyTerminal`: o único efeito da landing, no herói, com a cor do tema;
+  - `RotatingText` e `DecryptedText`: as linguagens no herói e o fecho tipográfico (o "momento" da página);
+  - `MagicBento`: os seis passos de uma aula, cada cartão com um fragmento da UI real;
+  - `SpotlightCard`, `StarBorder`, `LogoLoop` (ícones reais das tecnologias), `Counter` (XP e sequência), `StatusMark` (estado de cada aula e desafio), `ClickSpark` (só quando um exercício passa) e `SquishSwitch` (interruptores).
+- **transitions.dev** (skill `transitions-dev`): os snippets CSS estão em `src/styles/transitions.css`, copiados tal como estão, e os tokens de movimento do `_root.css` regem tudo. Em uso: tabs deslizantes (navegação, filtros, separadores do playground), acordeão (módulos, dicas, FAQ), revelação de texto (entradas de página), toast, abanão de erro (testes falhados, campos inválidos), visto de sucesso, shimmer ("A executar…") e as receitas de modal, dropdown, tooltip e painel aplicadas às camadas Radix do shadcn.
+- **Taste Skill** (`design-taste-frontend` 2.5): página do tipo "software". Herói sozinho no primeiro ecrã com o produto real a funcionar (o playground com um bug de propósito); uma secção por ecrã; app-frame grande com lista, código e testes; bento; secção calma de FAQ; fecho tipográfico. Um só efeito e um momento. Ícones reais das tecnologias, nas cores da marca. Nada de violeta, nada de fade-in em cada secção, cartões com ligação levantam 2px, botões sobem e carregam, sublinhados desenham-se. Tipografia do catálogo da skill para software: **Funnel Display / Funnel Sans + JetBrains Mono**, e raio "sharp" para ferramentas de developer.
+- **Movimento reduzido:** `prefers-reduced-motion` e a opção "Reduzido" do perfil desligam as transições. Os componentes React Bits respeitam a mesma preferência.
 
 ## Arquitetura
 
 ```
 src/
-├── components/   ui · navigation · course · lesson · playground · quiz · progress · reactbits
+├── components/   ui (shadcn) · reactbits · navigation · course · lesson · playground · quiz · progress
 ├── context/      ProgressContext (reducer + localStorage + conquistas) · ToastContext
 ├── data/         courses · lessons · exercises · achievements · sources · demo
 ├── hooks/        useMediaQuery · useDocumentTitle
@@ -64,10 +69,11 @@ src/
 ├── routes/       router (lazy + pré-carregamento quando o browser está livre)
 ├── utils/        runner (ponte para o worker) · stats · errors
 ├── workers/      sandbox.worker.js
-└── styles/       tokens.css · global.css
+├── lib/          utils (cn)
+└── styles/       index.css (Tailwind + tokens) · transitions.css (transitions.dev)
 ```
 
-Usei CSS Modules com tokens globais em vez de Tailwind: os tokens do design system ficam explícitos num só ficheiro e o markup fica limpo.
+Estilos em Tailwind CSS v4 com os tokens do shadcn/ui num só ficheiro (`src/styles/index.css`). Já não há CSS Modules.
 
 ## Limitações conhecidas
 

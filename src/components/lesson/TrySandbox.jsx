@@ -5,7 +5,7 @@ import { Button, Kbd } from '../ui'
 import { runCode } from '../../utils/runner'
 import { friendlyError } from '../../utils/errors'
 import { useProgress } from '../../context/ProgressContext'
-import s from './lesson.module.css'
+import { cn } from '@/lib/utils'
 
 /* Editor "Experimenta": executa livremente, sem testes, e guarda as alterações */
 export default function TrySandbox({ lessonId, initial }) {
@@ -32,12 +32,12 @@ export default function TrySandbox({ lessonId, initial }) {
   const err = out?.error ? friendlyError(out.error) : null
 
   return (
-    <section className={s.try} aria-label="Experimenta">
-      <div className={s.tryHead}>
-        <span className={s.tryTitle}>
-          <span className={s.tryDot} aria-hidden /> Experimenta
+    <section className="my-8 overflow-hidden rounded-lg border bg-raised" aria-label="Experimenta">
+      <div className="flex h-12 items-center justify-between gap-3 border-b bg-card px-3.5">
+        <span className="inline-flex items-center gap-2 font-mono text-xs font-medium">
+          <span className="size-1.5 rounded-full bg-brand" aria-hidden /> Experimenta
         </span>
-        <div className={s.tryTools}>
+        <div className="flex items-center gap-1.5">
           <Button
             variant="ghost"
             size="sm"
@@ -55,7 +55,7 @@ export default function TrySandbox({ lessonId, initial }) {
           </Button>
         </div>
       </div>
-      <div className={s.tryEditor}>
+      <div className="h-56 border-b">
         <CodeEditor
           value={code}
           onChange={(v) => {
@@ -67,23 +67,23 @@ export default function TrySandbox({ lessonId, initial }) {
           ariaLabel="Editor de experimentação"
         />
       </div>
-      <div className={s.tryOut} role="log" aria-live="polite">
-        <div className={s.tryOutHead}>
-          <Terminal size={13} aria-hidden /> Consola
-          <span className={s.tryHint}>
+      <div className="max-h-52 overflow-auto bg-background/60 px-4 py-3 font-mono text-[13px]" role="log" aria-live="polite">
+        <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
+          <Terminal className="size-3.5" aria-hidden /> Consola
+          <span className="ml-auto hidden items-center gap-1 sm:inline-flex">
             <Kbd>⌘</Kbd>
             <Kbd>↵</Kbd> para executar
           </span>
         </div>
-        {!out && <p className={s.tryEmpty}>Altera o código e executa. Nada do que fizeres aqui afeta o teu progresso.</p>}
+        {!out && <p className="font-sans text-[13px] text-faint">Altera o código e executa. Nada do que fizeres aqui afeta o teu progresso.</p>}
         {out?.logs?.map((l, i) => (
-          <pre key={i} data-level={l.level}>
+          <pre key={i} className={cn('whitespace-pre-wrap py-0.5', l.level === 'error' ? 'text-destructive' : l.level === 'warn' ? 'text-warning' : 'text-foreground')}>
             {l.text}
           </pre>
         ))}
-        {out && !out.logs?.length && !err && <p className={s.tryEmpty}>Executado sem saída. Usa console.log(…) para ver valores.</p>}
+        {out && !out.logs?.length && !err && <p className="font-sans text-[13px] text-faint">Executado sem saída. Usa console.log(…) para ver valores.</p>}
         {err && (
-          <pre data-level="error">
+          <pre className="whitespace-pre-wrap text-destructive">
             {err.title} — {err.detail}
           </pre>
         )}

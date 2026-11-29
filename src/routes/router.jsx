@@ -2,9 +2,9 @@ import { lazy } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import MainLayout, { BareLayout } from '../layouts/MainLayout'
 import RouteError from '../pages/NotFound/RouteError'
-import Home from '../pages/Home/Home'
 
 const loaders = {
+  Home: () => import('../pages/Home/Home'),
   Explore: () => import('../pages/Explore/Explore'),
   CourseDetails: () => import('../pages/CourseDetails/CourseDetails'),
   Tracks: () => import('../pages/Tracks/Tracks'),
@@ -16,6 +16,7 @@ const loaders = {
   NotFound: () => import('../pages/NotFound/NotFound'),
 }
 
+const Home = lazy(loaders.Home)
 const Explore = lazy(loaders.Explore)
 const CourseDetails = lazy(loaders.CourseDetails)
 const Tracks = lazy(loaders.Tracks)

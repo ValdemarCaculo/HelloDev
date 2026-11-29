@@ -10,17 +10,17 @@ import { highlighter } from './highlight'
 
 const theme = EditorView.theme(
   {
-    '&': { backgroundColor: 'transparent', color: 'var(--text)', height: '100%' },
-    '.cm-content': { padding: '14px 0', caretColor: 'var(--accent)' },
+    '&': { backgroundColor: 'transparent', color: 'var(--foreground)', height: '100%' },
+    '.cm-content': { padding: '14px 0', caretColor: 'var(--brand)' },
     '.cm-line': { padding: '0 16px 0 8px' },
-    '.cm-gutters': { backgroundColor: 'transparent', border: 'none', color: 'var(--text-3)', paddingLeft: '8px' },
+    '.cm-gutters': { backgroundColor: 'transparent', border: 'none', color: 'var(--faint)', paddingLeft: '8px' },
     '.cm-lineNumbers .cm-gutterElement': { minWidth: '28px', padding: '0 8px 0 0' },
     '.cm-activeLine': { backgroundColor: 'var(--editor-active)' },
-    '.cm-activeLineGutter': { backgroundColor: 'transparent', color: 'var(--text-2)' },
-    '.cm-cursor': { borderLeftColor: 'var(--accent)', borderLeftWidth: '2px' },
+    '.cm-activeLineGutter': { backgroundColor: 'transparent', color: 'var(--muted-foreground)' },
+    '.cm-cursor': { borderLeftColor: 'var(--brand)', borderLeftWidth: '2px' },
     '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection': { backgroundColor: 'var(--editor-sel) !important' },
     '.cm-matchingBracket': { backgroundColor: 'var(--editor-bracket)', outline: '1px solid var(--editor-bracket-line)' },
-    '.cm-placeholder': { color: 'var(--text-3)' },
+    '.cm-placeholder': { color: 'var(--faint)' },
     '.cm-scroller': { overflow: 'auto' },
   },
 )

@@ -24,7 +24,7 @@ export default function RichText({ text, className, as: Tag = 'p' }) {
   const lines = text.split('\n')
   if (lines.every((l) => l.startsWith('- '))) {
     return (
-      <ul className={className} style={{ paddingLeft: '1.1em', display: 'grid', gap: 4 }}>
+      <ul className={className} style={{ paddingLeft: '1.1em', display: 'grid', gap: 4, listStyle: 'disc' }}>
         {lines.map((l, i) => (
           <li key={i}>{inline(l.slice(2), `l${i}-`)}</li>
         ))}

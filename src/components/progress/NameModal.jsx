@@ -41,9 +41,9 @@ export default function NameModal({ open, onClose, onDone, title = 'Como te cham
         </>
       }
     >
-      <form onSubmit={submit} style={{ display: 'grid', gap: 16 }} noValidate>
+      <form onSubmit={submit} className="grid gap-4" noValidate>
         <p>O nome fica guardado apenas neste dispositivo e serve para personalizar o teu painel.</p>
-        <Field label="Nome" value={name} onChange={(e) => setName(e.target.value)} onBlur={() => setTouched(true)} error={error} hint="Entre 2 e 30 caracteres." autoComplete="given-name" data-autofocus maxLength={40} />
+        <Field label="Nome" value={name} onChange={(e) => setName(e.target.value)} onBlur={() => setTouched(true)} error={error} hint="Entre 2 e 30 caracteres." autoComplete="given-name" maxLength={40} />
       </form>
     </Modal>
   )

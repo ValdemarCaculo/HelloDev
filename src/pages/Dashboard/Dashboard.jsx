@@ -10,10 +10,13 @@ import { courseProgress, nextLesson, relativeTime, isLessonDone } from '../../ut
 import { Button, ProgressBar, ProgressRing, Tag } from '../../components/ui'
 import { CourseMini, LangMark } from '../../components/course/CourseBits'
 import { LESSON_TYPES } from '../../components/lesson/lessonMeta'
-import CountUp from '../../components/reactbits/CountUp'
+import Counter from '../../components/reactbits/Counter'
+import SpotlightCard from '../../components/reactbits/SpotlightCard'
 import NameModal from '../../components/progress/NameModal'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
-import s from './Dashboard.module.css'
+import { useShown } from '../../hooks/useShown'
+import { useTheme } from '../../hooks/useTheme'
+import { cn } from '@/lib/utils'
 
 function greeting() {
   const h = new Date().getHours()
@@ -90,210 +93,203 @@ export default function Dashboard() {
     .filter((x) => x.a)
   const recs = recommend(state)
   const name = state.user.name
+  const shown = useShown()
+  const theme = useTheme()
+
+  const panel = 'rounded-xl border bg-card p-5'
+  const panelHead = (id, title, link) => (
+    <div className="mb-4 flex items-center justify-between gap-3">
+      <h2 id={id} className="font-sans text-[15px] font-semibold tracking-normal">
+        {title}
+      </h2>
+      {link}
+    </div>
+  )
+  const more = 'text-link text-[13px]'
+  const empty = 'rounded-md border border-dashed px-4 py-6 text-center text-[13px] text-muted-foreground'
+  const pct = next ? courseProgress(state, next.course) : null
 
   return (
-    <div className={`wrap ${s.page}`}>
-      <header className={s.greet}>
+    <div className="wrap grid gap-6 pt-10 pb-24">
+      <header className={cn('t-stagger flex flex-wrap items-end justify-between gap-6 pb-2', shown && 'is-shown')}>
         <div>
-          <p className="label">{new Date().toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-          <h1 className="enter">
+          <p className="t-stagger-line eyebrow first-letter:uppercase">{new Date().toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <h1 className="t-stagger-line t-stagger-line--2 mt-2 text-[clamp(2rem,1.4rem+2vw,3rem)] leading-tight">
             {greeting()}
             {name ? `, ${name}` : ''}.
           </h1>
           {!name && (
-            <button type="button" className={s.nameBtn} onClick={() => setAskName(true)}>
-              <PencilLine size={14} aria-hidden /> Como te chamamos?
+            <button type="button" className="text-link mt-2 min-h-11 text-sm" onClick={() => setAskName(true)}>
+              <PencilLine className="size-3.5" aria-hidden /> Como te chamamos?
             </button>
           )}
         </div>
         {!isNew && (
-          <dl className={`enter-2 ${s.quick}`}>
-            <div>
-              <dt>
-                <Flame size={14} aria-hidden /> Sequência
-              </dt>
-              <dd>
-                <CountUp to={stats.streak} /> <small>{stats.streak === 1 ? 'dia' : 'dias'}</small>
-              </dd>
-            </div>
-            <div>
-              <dt>
-                <Zap size={14} aria-hidden /> XP
-              </dt>
-              <dd>
-                <CountUp to={stats.xp} /> <small>nível {stats.level}</small>
-              </dd>
-            </div>
-            <div>
-              <dt>
-                <Clock size={14} aria-hidden /> Tempo de estudo
-              </dt>
-              <dd>
-                {formatDuration(stats.totalMinutes)}
-              </dd>
-            </div>
+          <dl className="t-stagger-line grid grid-cols-3 divide-x rounded-xl border bg-card" style={{ transitionDelay: 'calc(var(--stagger-stagger) * 2)' }}>
+            {[
+              [Flame, 'Sequência', <><Counter value={stats.streak} fontSize={26} locale="pt-PT" /> <small className="text-xs text-muted-foreground">{stats.streak === 1 ? 'dia' : 'dias'}</small></>, 'text-warning'],
+              [Zap, 'XP', <><Counter value={stats.xp} fontSize={26} locale="pt-PT" /> <small className="text-xs text-muted-foreground">nível {stats.level}</small></>, 'text-brand'],
+              [Clock, 'Estudo', <span className="text-[26px]">{formatDuration(stats.totalMinutes)}</span>, 'text-muted-foreground'],
+            ].map(([I, l, v, c]) => (
+              <div key={l} className="px-4 py-3 sm:px-5">
+                <dt className={cn('inline-flex items-center gap-1.5 text-xs', c)}>
+                  <I className="size-3.5" aria-hidden /> {l}
+                </dt>
+                <dd className="mt-1 flex items-baseline gap-1 font-display leading-none font-medium tabular-nums">{v}</dd>
+              </div>
+            ))}
           </dl>
         )}
       </header>
 
-      {/* ───────── Próximo passo ───────── */}
-      <div className={s.top}>
-        {next ? (
-          <section className={`enter-2 ${s.next}`} aria-labelledby="proximo">
-            <div className={s.nextHead}>
-              <span className="label" id="proximo">
-                O teu próximo passo
-              </span>
-              <Link to={`/cursos/${next.course.id}`} className={s.nextCourse}>
-                <LangMark language={next.course.language} size="sm" />
-                {next.course.title}
-              </Link>
-            </div>
-            <h2>{next.lesson.title}</h2>
-            <div className={s.nextMeta}>
-              {(() => {
-                const T = LESSON_TYPES[next.lesson.type]
-                return (
-                  <Tag>
-                    <T.icon size={12} aria-hidden /> {T.label}
-                  </Tag>
-                )
-              })()}
-              {next.lesson.duration && <span>{next.lesson.duration} min</span>}
-              {next.lesson.exercise && <span>{DIFFICULTY[next.lesson.exercise.difficulty].label}</span>}
-            </div>
-            <div className={s.nextFoot}>
-              <div className={s.nextProgress}>
-                <ProgressBar value={courseProgress(state, next.course).pct} label={`Progresso em ${next.course.title}`} />
-                <span>
-                  {courseProgress(state, next.course).done} de {next.course.lessonCount} aulas · {courseProgress(state, next.course).pct}%
+      {/* ───────── Próximo passo + semana ───────── */}
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,1fr)]">
+        <SpotlightCard theme={theme} spotlightColor={theme === 'light' ? 'rgba(11,107,203,0.14)' : 'rgba(124,200,255,0.16)'} className="rounded-xl! border! border-brand-line! bg-card! p-6! sm:p-8!">
+          {next ? (
+            <section aria-labelledby="proximo" className="grid gap-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="eyebrow text-brand!" id="proximo">
+                  O teu próximo passo
                 </span>
+                <Link to={`/cursos/${next.course.id}`} className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground" viewTransition>
+                  <LangMark language={next.course.language} size="sm" />
+                  {next.course.title}
+                </Link>
               </div>
-              <Button to={`/aprender/${next.course.id}/${next.lesson.id}`} variant="primary" size="lg" iconRight={ArrowRight}>
-                Continuar aprendizagem
-              </Button>
-            </div>
-            {showLast && (
-              <Link to={`/aprender/${state.last.courseId}/${lastLesson.id}`} className={s.lastVisited}>
-                <History size={14} aria-hidden /> Última aula visitada: <strong>{lastLesson.title}</strong> · {relativeTime(state.last.at)}
-              </Link>
-            )}
-          </section>
-        ) : (
-          <section className={`enter-2 ${s.next}`} aria-labelledby="proximo">
-            <span className="label" id="proximo">
-              {isNew ? 'Começa por aqui' : 'Tudo em dia'}
-            </span>
-            <h2>{isNew ? 'O que é um algoritmo' : 'Terminaste os cursos em que estás inscrito.'}</h2>
-            <p className={s.nextText}>{isNew ? 'A primeira aula de Lógica de Programação demora 6 minutos. A segunda já tem um editor para experimentares.' : 'Escolhe o próximo curso numa trilha ou treina com desafios.'}</p>
-            <div className={s.nextFoot}>
-              <Button to={isNew ? '/aprender/logica-programacao/lp-algoritmo' : '/trilhas'} variant="primary" size="lg" iconRight={ArrowRight}>
-                {isNew ? 'Abrir a primeira aula' : 'Ver trilhas'}
-              </Button>
-              <Button to={isNew ? '/cursos' : '/desafios'} variant="ghost" size="lg" icon={Compass}>
-                {isNew ? 'Explorar cursos' : 'Treinar com desafios'}
-              </Button>
-            </div>
-            {isNew && (
-              <button type="button" className={s.demoBtn} onClick={loadDemo}>
-                <Sparkles size={14} aria-hidden /> Ver o painel com dados de demonstração
-              </button>
-            )}
-          </section>
-        )}
+              <h2 className="text-[clamp(1.6rem,1.2rem+1.4vw,2.3rem)] leading-tight">{next.lesson.title}</h2>
+              <div className="flex flex-wrap items-center gap-3 text-[13px] text-muted-foreground">
+                {(() => {
+                  const T = LESSON_TYPES[next.lesson.type]
+                  return (
+                    <Tag>
+                      <T.icon className="size-3" aria-hidden /> {T.label}
+                    </Tag>
+                  )
+                })()}
+                {next.lesson.duration && <span>{next.lesson.duration} min</span>}
+                {next.lesson.exercise && <span>{DIFFICULTY[next.lesson.exercise.difficulty].label}</span>}
+              </div>
+              <div className="mt-2 flex flex-wrap items-end justify-between gap-5 border-t pt-5">
+                <div className="grid min-w-[200px] flex-1 gap-2">
+                  <ProgressBar value={pct.pct} label={`Progresso em ${next.course.title}`} />
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {pct.done} de {next.course.lessonCount} aulas · {pct.pct}%
+                  </span>
+                </div>
+                <Button to={`/aprender/${next.course.id}/${next.lesson.id}`} variant="primary" size="lg" iconRight={ArrowRight}>
+                  Continuar aprendizagem
+                </Button>
+              </div>
+              {showLast && (
+                <Link to={`/aprender/${state.last.courseId}/${lastLesson.id}`} className="inline-flex min-h-11 items-center gap-2 text-[13px] text-muted-foreground transition-colors hover:text-foreground" viewTransition>
+                  <History className="size-3.5" aria-hidden /> Última aula visitada: <strong className="font-medium text-foreground">{lastLesson.title}</strong> · {relativeTime(state.last.at)}
+                </Link>
+              )}
+            </section>
+          ) : (
+            <section aria-labelledby="proximo" className="grid gap-4">
+              <span className="eyebrow text-brand!" id="proximo">
+                {isNew ? 'Começa por aqui' : 'Tudo em dia'}
+              </span>
+              <h2 className="text-[clamp(1.6rem,1.2rem+1.4vw,2.3rem)] leading-tight">{isNew ? 'O que é um algoritmo' : 'Terminaste os cursos em que estás inscrito.'}</h2>
+              <p className="max-w-[52ch] text-muted-foreground">{isNew ? 'A primeira aula de Lógica de Programação demora 6 minutos. A segunda já tem um editor para experimentares.' : 'Escolhe o próximo curso numa trilha ou treina com desafios.'}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Button to={isNew ? '/aprender/logica-programacao/lp-algoritmo' : '/trilhas'} variant="primary" size="lg" iconRight={ArrowRight}>
+                  {isNew ? 'Abrir a primeira aula' : 'Ver trilhas'}
+                </Button>
+                <Button to={isNew ? '/cursos' : '/desafios'} variant="ghost" size="lg" icon={Compass}>
+                  {isNew ? 'Explorar cursos' : 'Treinar com desafios'}
+                </Button>
+              </div>
+              {isNew && (
+                <button type="button" className="text-link mt-1 min-h-11 w-fit text-[13px]" onClick={loadDemo}>
+                  <Sparkles className="size-3.5" aria-hidden /> Ver o painel com dados de demonstração
+                </button>
+              )}
+            </section>
+          )}
+        </SpotlightCard>
 
-        <section className={`enter-3 ${s.week}`} aria-labelledby="semana">
-          <div className={s.weekHead}>
-            <h2 id="semana" className="label">
+        <section className={cn(panel, 'grid content-between gap-4')} aria-labelledby="semana">
+          <div className="flex items-center justify-between">
+            <h2 id="semana" className="font-sans text-[15px] font-semibold tracking-normal">
               Esta semana
             </h2>
             <ProgressRing value={Math.min(100, (stats.weekMinutes / goal) * 100)} size={40} stroke={4} label={`${stats.weekMinutes} de ${goal} minutos`} />
           </div>
-          <p className={s.weekTotal}>
-            <strong>{stats.weekMinutes}</strong> / {goal} min
+          <p className="font-mono text-sm text-muted-foreground">
+            <strong className="font-display text-3xl font-medium text-foreground">{stats.weekMinutes}</strong> / {goal} min
           </p>
-          <div className={s.bars} role="img" aria-label={`Minutos por dia: ${stats.week.map((d) => `${d.label} ${d.minutes}`).join(', ')}`}>
+          <div className="grid h-28 grid-cols-7 items-end gap-2" role="img" aria-label={`Minutos por dia: ${stats.week.map((d) => `${d.label} ${d.minutes}`).join(', ')}`}>
             {stats.week.map((d) => (
-              <div key={d.key} className={s.barCol} data-today={d.today || undefined}>
-                <div className={s.barTrack}>
-                  <div className={s.barFill} style={{ height: `${(d.minutes / maxDay) * 100}%` }} data-empty={!d.minutes || undefined} />
+              <div key={d.key} className="grid h-full grid-rows-[1fr_auto] gap-1.5 text-center">
+                <div className="flex items-end overflow-hidden rounded-sm bg-muted">
+                  <div className={cn('w-full rounded-sm transition-[height] duration-700 ease-smooth', d.today ? 'bg-brand' : 'bg-surface-3', !d.minutes && 'opacity-0')} style={{ height: `${(d.minutes / maxDay) * 100}%` }} />
                 </div>
-                <span>{d.label}</span>
+                <span className={cn('font-mono text-[11px]', d.today ? 'text-brand' : 'text-faint')}>{d.label}</span>
               </div>
             ))}
           </div>
-          <p className={s.weekNote}>{stats.weekMinutes >= goal ? 'Objetivo semanal cumprido.' : `Faltam ${goal - stats.weekMinutes} min para o objetivo. Podes alterá-lo no perfil.`}</p>
+          <p className="text-[13px] text-muted-foreground">{stats.weekMinutes >= goal ? 'Objetivo semanal cumprido.' : `Faltam ${goal - stats.weekMinutes} min para o objetivo. Podes alterá-lo no perfil.`}</p>
         </section>
       </div>
 
       {/* ───────── Segunda linha ───────── */}
-      <div className={s.grid}>
-        <section className={s.panel} aria-labelledby="pendentes">
-          <div className={s.panelHead}>
-            <h2 id="pendentes">Exercícios pendentes</h2>
-            <Link to="/desafios?estado=pendentes" className={s.more}>
-              Ver todos
-            </Link>
-          </div>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <section className={panel} aria-labelledby="pendentes">
+          {panelHead('pendentes', 'Exercícios pendentes', <Link to="/desafios?estado=pendentes" className={more} viewTransition>Ver todos</Link>)}
           {pending.length ? (
-            <ul className={s.pending}>
+            <ul className="-mx-2 grid">
               {pending.map(({ ex, tried }) => {
                 const where = lessonByExercise[ex.id]
                 return (
                   <li key={ex.id}>
-                    <Link to={where && state.enrolled[where.courseId] ? `/aprender/${where.courseId}/${where.lessonId}` : `/desafios/${ex.id}`} className={s.pendingItem}>
-                      <span className={s.pendingDot} data-tried={tried || undefined} aria-hidden />
-                      <span>
-                        <strong>{ex.title}</strong>
-                        <small>{tried ? `Tentado ${state.exercises[ex.id].attempts}× · ainda por passar` : `${DIFFICULTY[ex.difficulty].label} · ${ex.topic}`}</small>
+                    <Link to={where && state.enrolled[where.courseId] ? `/aprender/${where.courseId}/${where.lessonId}` : `/desafios/${ex.id}`} className="group grid min-h-12 grid-cols-[auto_1fr_auto] items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-accent/60" viewTransition>
+                      <span className={cn('size-2 rounded-full', tried ? 'bg-warning' : 'bg-surface-3')} aria-hidden />
+                      <span className="min-w-0">
+                        <strong className="block truncate text-sm font-medium">{ex.title}</strong>
+                        <small className="block truncate text-xs text-muted-foreground">{tried ? `Tentado ${state.exercises[ex.id].attempts}× · ainda por passar` : `${DIFFICULTY[ex.difficulty].label} · ${ex.topic}`}</small>
                       </span>
-                      <ArrowRight size={14} aria-hidden />
+                      <ArrowRight className="size-3.5 text-faint transition-[color,translate] group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden />
                     </Link>
                   </li>
                 )
               })}
             </ul>
           ) : (
-            <p className={s.empty}>Sem exercícios pendentes. Inscreve-te num curso ou escolhe um desafio.</p>
+            <p className={empty}>Sem exercícios pendentes. Inscreve-te num curso ou escolhe um desafio.</p>
           )}
         </section>
 
-        <section className={s.panel} aria-labelledby="cursos">
-          <div className={s.panelHead}>
-            <h2 id="cursos">Os teus cursos</h2>
-            <Link to="/cursos?ver=iniciados" className={s.more}>
-              Gerir
-            </Link>
-          </div>
+        <section className={panel} aria-labelledby="cursos">
+          {panelHead('cursos', 'Os teus cursos', <Link to="/cursos?ver=iniciados" className={more} viewTransition>Gerir</Link>)}
           {Object.keys(state.enrolled).length ? (
-            <ul className={s.myCourses}>
+            <ul className="-mx-2 grid">
               {Object.keys(state.enrolled).map((id) => {
                 const c = courseById[id]
                 const p = courseProgress(state, c)
                 return (
                   <li key={id}>
-                    <Link to={`/cursos/${id}`} className={s.myCourse}>
+                    <Link to={`/cursos/${id}`} className="grid min-h-12 grid-cols-[auto_1fr_auto] items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-accent/60" viewTransition>
                       <LangMark language={c.language} size="sm" />
-                      <span className={s.myCourseBody}>
-                        <strong>{c.title}</strong>
-                        <ProgressBar value={p.pct} label={`Progresso em ${c.title}`} />
+                      <span className="grid min-w-0 gap-1.5">
+                        <strong className="truncate text-sm font-medium">{c.title}</strong>
+                        <ProgressBar value={p.pct} label={`Progresso em ${c.title}`} className="h-1" />
                       </span>
-                      <span className={s.pct}>{p.status === 'concluido' ? '✓' : `${p.pct}%`}</span>
+                      <span className={cn('w-10 text-right font-mono text-xs', p.status === 'concluido' ? 'text-success' : 'text-muted-foreground')}>{p.status === 'concluido' ? '✓' : `${p.pct}%`}</span>
                     </Link>
                   </li>
                 )
               })}
             </ul>
           ) : (
-            <p className={s.empty}>Ainda não estás inscrito em nenhum curso.</p>
+            <p className={empty}>Ainda não estás inscrito em nenhum curso.</p>
           )}
         </section>
 
-        <section className={s.panel} aria-labelledby="recomendados">
-          <div className={s.panelHead}>
-            <h2 id="recomendados">Recomendados para ti</h2>
-          </div>
-          <div className={s.recs}>
+        <section className={panel} aria-labelledby="recomendados">
+          {panelHead('recomendados', 'Recomendados para ti')}
+          <div className="grid grid-cols-1 gap-2">
             {recs.map((r) => (
               <CourseMini key={r.course.id} course={r.course} reason={r.reason} />
             ))}
@@ -301,52 +297,43 @@ export default function Dashboard() {
         </section>
       </div>
 
-      <div className={s.grid2}>
-        <section className={s.panel} aria-labelledby="conquistas">
-          <div className={s.panelHead}>
-            <h2 id="conquistas">Conquistas recentes</h2>
-            <Link to="/perfil#conquistas" className={s.more}>
-              {Object.keys(state.unlocked).length}/{achievements.length}
-            </Link>
-          </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        <section className={panel} aria-labelledby="conquistas">
+          {panelHead('conquistas', 'Conquistas recentes', <Link to="/perfil#conquistas" className={more} viewTransition>{Object.keys(state.unlocked).length}/{achievements.length}</Link>)}
           {recent.length ? (
-            <ul className={s.achList}>
-              {recent.map(({ a, at }) => {
-                return (
-                  <li key={a.id}>
-                    <span className={s.achIcon}>
-                      <AchievementIcon name={a.icon} />
-                    </span>
-                    <span>
-                      <strong>{a.title}</strong>
-                      <small>
-                        {a.description} · {relativeTime(at)}
-                      </small>
-                    </span>
-                  </li>
-                )
-              })}
+            <ul className="grid gap-2">
+              {recent.map(({ a, at }) => (
+                <li key={a.id} className="grid grid-cols-[auto_1fr] items-center gap-3 rounded-md border bg-raised p-3">
+                  <span className="grid size-9 place-items-center rounded-md bg-warning-soft text-warning">
+                    <AchievementIcon name={a.icon} />
+                  </span>
+                  <span className="min-w-0">
+                    <strong className="block text-sm font-medium">{a.title}</strong>
+                    <small className="block truncate text-xs text-muted-foreground">
+                      {a.description} · {relativeTime(at)}
+                    </small>
+                  </span>
+                </li>
+              ))}
             </ul>
           ) : (
-            <p className={s.empty}>Conclui a primeira aula para desbloquear a primeira conquista.</p>
+            <p className={empty}>Conclui a primeira aula para desbloquear a primeira conquista.</p>
           )}
         </section>
 
-        <section className={s.panel} aria-labelledby="atividade">
-          <div className={s.panelHead}>
-            <h2 id="atividade">Atividade recente</h2>
-          </div>
+        <section className={panel} aria-labelledby="atividade">
+          {panelHead('atividade', 'Atividade recente')}
           {state.activity.length ? (
-            <ol className={s.timeline}>
+            <ol className="relative grid gap-0 border-l pl-5">
               {state.activity.slice(0, 6).map((a, i) => {
                 const [verb, obj] = ACTIVITY_TEXT[a.type]?.(a) || ['', '']
                 return (
-                  <li key={i}>
-                    <span className={s.tlDot} data-type={a.type} aria-hidden />
-                    <p>
-                      {verb} <strong>{obj}</strong>
+                  <li key={i} className="relative flex flex-wrap items-baseline justify-between gap-x-3 py-2">
+                    <span className={cn('absolute top-[15px] -left-[24.5px] size-2 rounded-full ring-4 ring-card', a.type === 'exercise' ? 'bg-success' : a.type === 'quiz' ? 'bg-warning' : a.type === 'enroll' ? 'bg-faint' : 'bg-brand')} aria-hidden />
+                    <p className="text-sm text-muted-foreground">
+                      {verb} <strong className="font-medium text-foreground">{obj}</strong>
                     </p>
-                    <span className={s.tlMeta}>
+                    <span className="font-mono text-[11px] text-faint">
                       {a.xp ? `+${a.xp} XP · ` : ''}
                       {relativeTime(a.at)}
                     </span>
@@ -355,8 +342,8 @@ export default function Dashboard() {
               })}
             </ol>
           ) : (
-            <p className={s.empty}>
-              <BookOpen size={14} aria-hidden style={{ display: 'inline', verticalAlign: '-2px' }} /> A tua atividade aparece aqui à medida que estudas.
+            <p className={empty}>
+              <BookOpen className="inline size-3.5 align-[-2px]" aria-hidden /> A tua atividade aparece aqui à medida que estudas.
             </p>
           )}
         </section>

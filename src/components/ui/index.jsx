@@ -1,45 +1,71 @@
-import { createPortal } from 'react-dom'
+/*
+  Primitivas da app, montadas sobre shadcn/ui (Radix + Tailwind).
+  Movimento: transitions.dev (tabs deslizantes, erro com abanão, modal, tooltip).
+  Interruptor: SquishSwitch do React Bits.
+*/
 import { useEffect, useId, useRef, useState } from 'react'
+import { useSlidingPill } from '@/hooks/useSlidingPill'
 import { Link } from 'react-router-dom'
-import { Check, ChevronDown, ChevronRight, X } from 'lucide-react'
-import s from './ui.module.css'
+import { ChevronRight, Loader2 } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { Button as UIButton } from './button'
+import { Badge } from './badge'
+import { Progress } from './progress'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from './dialog'
+import { Tooltip as UITooltip, TooltipContent, TooltipTrigger } from './tooltip'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select'
+import { Input } from './input'
+import { Label } from './label'
+import { Kbd as UIKbd } from './kbd'
+import { Skeleton as UISkeleton } from './skeleton'
+import SquishSwitch from '../reactbits/SquishSwitch'
 
-const cx = (...a) => a.filter(Boolean).join(' ')
+export const cx = cn
 
 /* ───────── Button ───────── */
+const VARIANT = { primary: 'default', secondary: 'outline', outline: 'outline', ghost: 'ghost', danger: 'destructive', brand: 'brand' }
+
 export function Button({ variant = 'secondary', size, block, to, href, loading, icon: Icon, iconRight: IconRight, children, className, ...rest }) {
-  const cls = cx(s.btn, s[variant], size && s[size], block && s.block, className)
+  const props = {
+    variant: VARIANT[variant] || 'outline',
+    size: size || 'default',
+    className: cn(block && 'w-full', className),
+  }
   const content = (
     <>
-      {loading ? <span className={s.spinner} aria-hidden /> : Icon && <Icon size={size === 'sm' ? 14 : 16} aria-hidden />}
+      {loading ? <Loader2 className="animate-spin" aria-hidden /> : Icon && <Icon aria-hidden />}
       {children}
-      {IconRight && <IconRight size={size === 'sm' ? 14 : 16} aria-hidden />}
+      {IconRight && <IconRight aria-hidden />}
     </>
   )
   if (to)
     return (
-      <Link to={to} className={cls} viewTransition {...rest}>
-        {content}
-      </Link>
+      <UIButton asChild {...props}>
+        <Link to={to} viewTransition {...rest}>
+          {content}
+        </Link>
+      </UIButton>
     )
   if (href)
     return (
-      <a href={href} className={cls} target="_blank" rel="noreferrer noopener" {...rest}>
-        {content}
-      </a>
+      <UIButton asChild {...props}>
+        <a href={href} target="_blank" rel="noreferrer noopener" {...rest}>
+          {content}
+        </a>
+      </UIButton>
     )
   return (
-    <button type="button" className={cls} disabled={loading || rest.disabled} {...rest}>
+    <UIButton type="button" {...props} disabled={loading || rest.disabled} {...rest}>
       {content}
-    </button>
+    </UIButton>
   )
 }
 
 export function IconButton({ label, children, className, tooltip = true, side, ...rest }) {
   const btn = (
-    <button type="button" className={cx(s.iconBtn, className)} aria-label={label} {...rest}>
+    <UIButton type="button" variant="ghost" size="icon" className={cn('text-muted-foreground hover:text-foreground', className)} aria-label={label} {...rest}>
       {children}
-    </button>
+    </UIButton>
   )
   return tooltip ? (
     <Tooltip text={label} side={side}>
@@ -51,23 +77,27 @@ export function IconButton({ label, children, className, tooltip = true, side, .
 }
 
 /* ───────── Tag ───────── */
+const TONES = {
+  accent: 'border-brand-line bg-brand-soft text-brand',
+  success: 'border-transparent bg-success-soft text-success',
+  warn: 'border-transparent bg-warning-soft text-warning',
+  danger: 'border-transparent bg-danger-soft text-destructive',
+  plain: 'border-border bg-transparent text-muted-foreground',
+}
+
 export function Tag({ tone, dot, children, className, ...rest }) {
   return (
-    <span className={cx(s.tag, className)} data-tone={tone} {...rest}>
-      {dot && <span className={s.dot} aria-hidden />}
+    <Badge variant="outline" className={cn('rounded-sm font-mono text-[11px] font-medium tracking-wide', TONES[tone] || 'border-border bg-muted text-muted-foreground', className)} {...rest}>
+      {dot && <span className="size-1.5 rounded-full bg-current" aria-hidden />}
       {children}
-    </span>
+    </Badge>
   )
 }
 
 /* ───────── Progress ───────── */
 export function ProgressBar({ value = 0, label, className, height }) {
   const v = Math.max(0, Math.min(100, value))
-  return (
-    <div className={cx(s.bar, className)} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v)} aria-label={label} style={height ? { height } : undefined}>
-      <div className={s.barFill} style={{ width: `${v}%` }} />
-    </div>
-  )
+  return <Progress value={v} aria-label={label} className={cn('h-1.5 bg-surface-3 [&>*]:bg-primary [&>*]:duration-500 [&>*]:ease-smooth', className)} style={height ? { height } : undefined} />
 }
 
 export function ProgressRing({ value = 0, size = 44, stroke = 4, children, label }) {
@@ -79,160 +109,89 @@ export function ProgressRing({ value = 0, size = 44, stroke = 4, children, label
     return () => cancelAnimationFrame(id)
   }, [value])
   return (
-    <div style={{ position: 'relative', width: size, height: size, flex: 'none' }} role="img" aria-label={label || `${Math.round(value)}% concluído`}>
-      <svg width={size} height={size} className={s.ring}>
-        <circle className={s.ringTrack} cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} />
-        <circle className={s.ringFill} cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} strokeDasharray={c} strokeDashoffset={c - (c * Math.min(100, shown)) / 100} />
+    <div className="relative flex-none" style={{ width: size, height: size }} role="img" aria-label={label || `${Math.round(value)}% concluído`}>
+      <svg width={size} height={size} className="-rotate-90">
+        <circle className="stroke-surface-3" cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} />
+        <circle
+          className="stroke-primary transition-[stroke-dashoffset] duration-700 ease-smooth"
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={c - (c * Math.min(100, shown)) / 100}
+        />
       </svg>
-      {children && <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>{children}</div>}
+      {children && <div className="absolute inset-0 grid place-items-center">{children}</div>}
     </div>
   )
 }
 
-/* ───────── Modal ───────── */
-export function Modal({ open, onClose, title, children, footer, labelledBy }) {
-  const ref = useRef(null)
-  const titleId = useId()
-  useEffect(() => {
-    if (!open) return
-    const prev = document.activeElement
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'Tab' && ref.current) {
-        const f = ref.current.querySelectorAll('button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])')
-        if (!f.length) return
-        const first = f[0]
-        const last = f[f.length - 1]
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault()
-          last.focus()
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
-        }
-      }
-    }
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    requestAnimationFrame(() => ref.current?.querySelector('[data-autofocus], button, input')?.focus())
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-      prev?.focus?.()
-    }
-  }, [open, onClose])
-  if (!open) return null
-  return createPortal(
-    <div className={s.backdrop} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={ref} className={s.modal} role="dialog" aria-modal="true" aria-labelledby={labelledBy || titleId}>
-        <div className={s.modalHead}>
-          <h2 id={titleId} className={s.modalTitle}>
-            {title}
-          </h2>
-          <IconButton label="Fechar" onClick={onClose} tooltip={false}>
-            <X size={18} />
-          </IconButton>
-        </div>
-        <div className={s.modalBody}>{children}</div>
-        {footer && <div className={s.modalFoot}>{footer}</div>}
-      </div>
-    </div>,
-    document.body,
+/* ───────── Modal (Dialog do shadcn + "Modal open / close" do transitions.dev) ───────── */
+export function Modal({ open, onClose, title, description, children, footer }) {
+  return (
+    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="gap-5 sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle className="font-display text-xl font-medium">{title}</DialogTitle>
+          {description ? <DialogDescription>{description}</DialogDescription> : <DialogDescription className="sr-only">{title}</DialogDescription>}
+        </DialogHeader>
+        <div className="text-sm text-muted-foreground [&_p+p]:mt-2">{children}</div>
+        {footer && <DialogFooter className="gap-2">{footer}</DialogFooter>}
+      </DialogContent>
+    </Dialog>
   )
 }
 
 /* ───────── Tooltip ───────── */
-/* Tooltip visual: o controlo envolvido já tem nome acessível (aria-label) */
 export function Tooltip({ text, children, side = 'top' }) {
   return (
-    <span className={s.tipWrap}>
-      {children}
-      <span className={s.tip} data-side={side} aria-hidden>
-        {text}
-      </span>
-    </span>
+    <UITooltip>
+      <TooltipTrigger asChild>{children}</TooltipTrigger>
+      <TooltipContent side={side}>{text}</TooltipContent>
+    </UITooltip>
   )
 }
 
-/* ───────── Dropdown (select acessível) ───────── */
+/* ───────── Dropdown (Select do shadcn) ───────── */
 export function Dropdown({ label, value, options, onChange, icon: Icon }) {
-  const [open, setOpen] = useState(false)
-  const [active, setActive] = useState(0)
-  const ref = useRef(null)
-  const listId = useId()
-  const current = options.find((o) => o.value === value)
-
-  useEffect(() => {
-    if (!open) return
-    const close = (e) => !ref.current?.contains(e.target) && setOpen(false)
-    document.addEventListener('mousedown', close)
-    return () => document.removeEventListener('mousedown', close)
-  }, [open])
-
-  const onKey = (e) => {
-    if (!open && ['ArrowDown', 'Enter', ' '].includes(e.key)) {
-      e.preventDefault()
-      setOpen(true)
-      setActive(Math.max(0, options.findIndex((o) => o.value === value)))
-      return
-    }
-    if (!open) return
-    if (e.key === 'ArrowDown') {
-      e.preventDefault()
-      setActive((a) => (a + 1) % options.length)
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault()
-      setActive((a) => (a - 1 + options.length) % options.length)
-    } else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      onChange(options[active].value)
-      setOpen(false)
-    } else if (e.key === 'Escape') setOpen(false)
-  }
-
   return (
-    <div className={s.dd} ref={ref}>
-      <button type="button" className={s.ddTrigger} aria-haspopup="listbox" aria-expanded={open} aria-controls={listId} onClick={() => setOpen((o) => !o)} onKeyDown={onKey}>
-        {Icon && <Icon size={14} aria-hidden />}
-        <span className="sr-only">{label}: </span>
-        {current?.label}
-        <ChevronDown size={14} aria-hidden />
-      </button>
-      {open && (
-        <div className={s.ddMenu} role="listbox" id={listId} aria-label={label}>
-          {options.map((o, i) => (
-            <button
-              type="button"
-              key={o.value}
-              role="option"
-              aria-selected={o.value === value}
-              data-active={i === active}
-              className={s.ddItem}
-              onMouseEnter={() => setActive(i)}
-              onClick={() => {
-                onChange(o.value)
-                setOpen(false)
-              }}
-            >
-              {o.label}
-              {o.value === value && <Check size={14} aria-hidden />}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    <Select value={String(value)} onValueChange={(v) => onChange(options.find((o) => String(o.value) === v)?.value ?? v)}>
+      <SelectTrigger size="sm" aria-label={label} className="h-9 gap-2 bg-card text-[13px]">
+        {Icon && <Icon className="size-3.5 text-muted-foreground" aria-hidden />}
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent position="popper" align="start">
+        {options.map((o) => (
+          <SelectItem key={o.value} value={String(o.value)}>
+            {o.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   )
 }
 
-/* ───────── Segmented tabs ───────── */
-export function Segmented({ value, onChange, options, label }) {
+/* ───────── Segmented ("Tabs sliding" do transitions.dev) ───────── */
+export function Segmented({ value, onChange, options, label, className }) {
+  const { bar, pill } = useSlidingPill('[aria-selected="true"]', [value, options.length])
   return (
-    <div className={s.seg} role="tablist" aria-label={label}>
+    <div ref={bar} className={cn('t-tabs max-w-full overflow-x-auto rounded-md! [scrollbar-width:none]', className)} role="tablist" aria-label={label}>
+      <span ref={pill} className="t-tabs-pill rounded-[5px]! shadow-sm" aria-hidden />
       {options.map((o) => (
-        <button key={o.value} type="button" role="tab" aria-selected={o.value === value} className={s.segBtn} onClick={() => onChange(o.value)}>
-          {o.icon && <o.icon size={14} aria-hidden />}
+        <button
+          key={o.value}
+          type="button"
+          role="tab"
+          aria-selected={o.value === value}
+          className="t-tab inline-flex shrink-0 items-center gap-1.5 rounded-[5px]! text-[13px] font-medium whitespace-nowrap"
+          onClick={() => onChange(o.value)}
+        >
+          {o.icon && <o.icon className="size-3.5" aria-hidden />}
           {o.label}
-          {o.count != null && <span className={s.segCount}>{o.count}</span>}
+          {o.count != null && <span className="font-mono text-[11px] opacity-60">{o.count}</span>}
         </button>
       ))}
     </div>
@@ -242,37 +201,39 @@ export function Segmented({ value, onChange, options, label }) {
 /* ───────── Empty state ───────── */
 export function EmptyState({ icon: Icon, title, text, action }) {
   return (
-    <div className={s.empty}>
+    <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed px-6 py-14 text-center">
       {Icon && (
-        <div className={s.emptyIcon}>
-          <Icon size={20} aria-hidden />
+        <div className="grid size-11 place-items-center rounded-md border bg-card text-muted-foreground">
+          <Icon className="size-5" aria-hidden />
         </div>
       )}
-      <h3 className={s.emptyTitle}>{title}</h3>
-      {text && <p className={s.emptyText}>{text}</p>}
-      {action}
+      <h3 className="text-lg">{title}</h3>
+      {text && <p className="max-w-sm text-sm text-muted-foreground">{text}</p>}
+      {action && <div className="mt-2">{action}</div>}
     </div>
   )
 }
 
-export function Skeleton({ h = 16, w = '100%', style }) {
-  return <div className={s.skel} style={{ height: h, width: w, ...style }} aria-hidden />
+export function Skeleton({ h = 16, w = '100%', style, className }) {
+  return <UISkeleton className={cn('bg-surface-2', className)} style={{ height: h, width: w, ...style }} aria-hidden />
 }
 
 /* ───────── Breadcrumbs ───────── */
 export function Breadcrumbs({ items }) {
   return (
     <nav aria-label="Caminho">
-      <ol className={s.crumbs} style={{ listStyle: 'none' }}>
+      <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground">
         {items.map((it, i) => (
-          <li key={i} style={{ display: 'contents' }}>
-            {i > 0 && <ChevronRight size={14} aria-hidden />}
+          <li key={i} className="inline-flex items-center gap-1.5">
+            {i > 0 && <ChevronRight className="size-3.5 text-faint" aria-hidden />}
             {it.to ? (
-              <Link to={it.to} viewTransition>
+              <Link to={it.to} viewTransition className="transition-colors hover:text-foreground">
                 {it.label}
               </Link>
             ) : (
-              <span aria-current="page">{it.label}</span>
+              <span aria-current="page" className="text-foreground">
+                {it.label}
+              </span>
             )}
           </li>
         ))}
@@ -281,22 +242,53 @@ export function Breadcrumbs({ items }) {
   )
 }
 
-/* ───────── Switch ───────── */
+/* ───────── Switch (SquishSwitch do React Bits) ───────── */
 export function Switch({ checked, onChange, label, id }) {
-  return <button type="button" role="switch" id={id} aria-checked={checked} aria-label={label} className={s.switch} onClick={() => onChange(!checked)} />
+  return (
+    <SquishSwitch
+      id={id}
+      checked={checked}
+      onChange={onChange}
+      ariaLabel={label}
+      width={46}
+      height={26}
+      radius={13}
+      stretch={14}
+      trackColor="var(--input)"
+      trackOnColor="var(--primary)"
+      thumbColor="#ffffff"
+      thumbOnColor="var(--primary-foreground)"
+    />
+  )
 }
 
-/* ───────── Field ───────── */
+/* ───────── Field (Input do shadcn + "Error state shake" do transitions.dev) ───────── */
 export function Field({ label, hint, error, id, ...input }) {
   const autoId = useId()
   const fid = id || autoId
+  const box = useRef(null)
+  const prev = useRef(error)
+  useEffect(() => {
+    if (error && error !== prev.current && box.current) {
+      const el = box.current
+      el.classList.remove('is-shaking')
+      void el.offsetWidth
+      el.classList.add('is-shaking')
+      const t = setTimeout(() => el.classList.remove('is-shaking'), 300)
+      prev.current = error
+      return () => clearTimeout(t)
+    }
+    prev.current = error
+  }, [error])
   return (
-    <div className={s.field}>
-      <label htmlFor={fid} className={s.fieldLabel}>
+    <div className={cn('t-input-wrap grid gap-1.5', error && 'is-error')}>
+      <Label htmlFor={fid} className="text-[13px] font-medium">
         {label}
-      </label>
-      <input id={fid} className={s.input} aria-invalid={Boolean(error)} aria-describedby={`${fid}-msg`} {...input} />
-      <span id={`${fid}-msg`} className={error ? s.fieldError : s.fieldHint} role={error ? 'alert' : undefined}>
+      </Label>
+      <div ref={box} className={cn('t-input', error && 'is-error')}>
+        <Input id={fid} className="h-10 bg-card" aria-invalid={Boolean(error)} aria-describedby={`${fid}-msg`} {...input} />
+      </div>
+      <span id={`${fid}-msg`} className={cn('text-xs', error ? 't-error-msg text-destructive' : 'text-muted-foreground')} role={error ? 'alert' : undefined}>
         {error || hint}
       </span>
     </div>
@@ -315,14 +307,16 @@ export function Avatar({ name = '', color = 0, size = 32 }) {
       .map((p) => p[0]?.toUpperCase())
       .join('') || '?'
   return (
-    <span className={s.avatar} style={{ width: size, height: size, background: AVATAR_COLORS[color % AVATAR_COLORS.length], fontSize: size * 0.38 }} aria-hidden>
+    <span
+      className="inline-grid flex-none place-items-center rounded-full font-display font-semibold text-[#04111f] ring-1 ring-border"
+      style={{ width: size, height: size, background: AVATAR_COLORS[color % AVATAR_COLORS.length], fontSize: size * 0.38 }}
+      aria-hidden
+    >
       {initials}
     </span>
   )
 }
 
-export function Kbd({ children }) {
-  return <kbd className={s.kbd}>{children}</kbd>
+export function Kbd({ children, className }) {
+  return <UIKbd className={cn('font-mono', className)}>{children}</UIKbd>
 }
-
-export { cx }

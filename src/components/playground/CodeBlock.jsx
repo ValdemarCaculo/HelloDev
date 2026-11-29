@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { highlightToLines } from './highlight'
-import styles from './CodeBlock.module.css'
+import { cn } from '@/lib/utils'
 
 const LANG_LABEL = { javascript: 'JavaScript', html: 'HTML', css: 'CSS', java: 'Java', shell: 'Terminal' }
 
@@ -20,24 +20,24 @@ export default function CodeBlock({ code, lang = 'javascript', title, numbers = 
   }
 
   return (
-    <figure className={styles.block} data-compact={compact || undefined}>
+    <figure className={cn('overflow-hidden rounded-lg border bg-raised', compact && 'rounded-md')}>
       {(title || copy) && (
-        <figcaption className={styles.head}>
-          <span className={styles.title}>{title || LANG_LABEL[lang] || lang}</span>
+        <figcaption className="flex h-10 items-center justify-between gap-3 border-b bg-card px-3.5">
+          <span className="font-mono text-xs text-muted-foreground">{title || LANG_LABEL[lang] || lang}</span>
           {copy && (
-            <button type="button" className={styles.copy} onClick={doCopy} aria-label={copied ? 'Copiado' : 'Copiar código'}>
-              {copied ? <Check size={14} /> : <Copy size={14} />}
+            <button type="button" className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground" onClick={doCopy} aria-label={copied ? 'Copiado' : 'Copiar código'}>
+              {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
               <span>{copied ? 'Copiado' : 'Copiar'}</span>
             </button>
           )}
         </figcaption>
       )}
-      <pre className={styles.pre} tabIndex={0}>
+      <pre className={cn('overflow-x-auto font-mono text-[13.5px] leading-[1.7]', compact ? 'p-3 text-[13px]' : 'py-3.5')} tabIndex={0}>
         <code>
           {lines.map((segs, i) => (
-            <span key={i} className={styles.line}>
+            <span key={i} className={cn('block whitespace-pre', compact ? '' : 'pr-4 pl-2')}>
               {numbers && (
-                <span className={styles.ln} aria-hidden>
+                <span className="inline-block w-9 pr-3 text-right text-faint select-none" aria-hidden>
                   {i + 1}
                 </span>
               )}

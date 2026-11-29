@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Check, ChevronLeft, CircleCheck, Circle, ExternalLink, ListTree, NotebookPen, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronLeft, CircleCheck, ExternalLink, ListTree, NotebookPen, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { findLesson, formatDuration } from '../../data/courses'
 import { authors } from '../../data/sources'
 import { useProgress, useStudyTimer } from '../../context/ProgressContext'
@@ -15,7 +15,9 @@ import { LESSON_TYPES } from '../../components/lesson/lessonMeta'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import NotFound from '../NotFound/NotFound'
-import s from './Learning.module.css'
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from '../../components/ui/sheet'
+import StatusMark from '../../components/reactbits/StatusMark'
+import { cn } from '@/lib/utils'
 
 export default function Learning() {
   const { courseId, lessonId } = useParams()
@@ -38,13 +40,6 @@ export default function Learning() {
     contentRef.current?.scrollTo?.(0, 0)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [courseId, lessonId])
-
-  useEffect(() => {
-    if (!drawer) return
-    const onKey = (e) => e.key === 'Escape' && setDrawer(false)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [drawer])
 
   if (!course || !lesson) {
     return (
@@ -81,17 +76,17 @@ export default function Learning() {
   }
 
   const outline = (
-    <nav className={s.outline} aria-label="Aulas do curso">
-      <div className={s.outlineHead}>
-        <span className="label">Conteúdo</span>
-        <span className={s.outlineCount}>
+    <nav className="px-2.5 pt-4 pb-8" aria-label="Aulas do curso">
+      <div className="mb-3 flex items-center justify-between px-2">
+        <span className="eyebrow">Conteúdo</span>
+        <span className="font-mono text-xs text-muted-foreground">
           {p.done}/{p.total}
         </span>
       </div>
       {course.modules.map((m, mi) => (
-        <div key={m.id} className={s.outlineModule}>
-          <p className={s.outlineModTitle}>
-            <span>{String(mi + 1).padStart(2, '0')}</span>
+        <div key={m.id} className="mb-4">
+          <p className="flex items-baseline gap-2 px-2 py-1.5 text-[13px] font-semibold">
+            <span className="font-mono text-[11px] font-normal text-faint">{String(mi + 1).padStart(2, '0')}</span>
             {m.title}
           </p>
           <ul>
@@ -101,10 +96,10 @@ export default function Learning() {
               const current = l.id === lesson.id
               return (
                 <li key={l.id}>
-                  <Link to={`/aprender/${course.id}/${l.id}`} className={s.outlineItem} aria-current={current ? 'page' : undefined} data-done={d || undefined} viewTransition>
-                    {d ? <CircleCheck size={15} className={s.oDone} aria-label="Concluída" /> : <Circle size={15} className={s.oTodo} aria-label="Por fazer" />}
-                    <span className={s.oTitle}>{l.title}</span>
-                    <LT.icon size={13} className={s.oType} aria-label={LT.label} />
+                  <Link to={`/aprender/${course.id}/${l.id}`} className={cn('relative grid min-h-10 grid-cols-[auto_1fr_auto] items-center gap-2.5 rounded-md px-2 py-2 text-[13px] transition-colors hover:bg-accent/60', current ? 'bg-accent font-medium text-foreground before:absolute before:top-2 before:bottom-2 before:-left-2.5 before:w-0.5 before:rounded-full before:bg-brand' : d ? 'text-muted-foreground' : 'text-foreground/85')} aria-current={current ? 'page' : undefined} viewTransition>
+                    <StatusMark status={d ? 'done' : current ? 'running' : 'pending'} progress={current && !d ? 0.3 : undefined} size={15} color="var(--faint)" doneColor="var(--success)" strike={false} />
+                    <span className="truncate">{l.title}</span>
+                    <LT.icon className="size-3.5 text-faint" aria-label={LT.label} />
                   </Link>
                 </li>
               )
@@ -118,57 +113,57 @@ export default function Learning() {
   const showSidebar = !isNarrow && sidebar
 
   return (
-    <div className={s.app} data-practice={isPractice || undefined}>
+    <div className="grid h-svh grid-rows-[56px_minmax(0,1fr)_64px] overflow-hidden bg-background">
       {/* ───────── Barra superior ───────── */}
-      <header className={s.top}>
-        <div className={s.topLeft}>
+      <header className="flex items-center justify-between gap-3 border-b bg-card px-2 sm:px-3">
+        <div className="flex min-w-0 items-center gap-1">
           <IconButton label="Voltar ao curso" onClick={() => navigate(`/cursos/${course.id}`, { viewTransition: true })} side="bottom">
-            <ChevronLeft size={18} />
+            <ChevronLeft className="size-[18px]" />
           </IconButton>
           {isNarrow ? (
             <IconButton label="Aulas do curso" onClick={() => setDrawer(true)} side="bottom" aria-expanded={drawer}>
-              <ListTree size={18} />
+              <ListTree className="size-[18px]" />
             </IconButton>
           ) : (
             <IconButton label={sidebar ? 'Esconder aulas' : 'Mostrar aulas'} onClick={() => setSidebar((v) => !v)} side="bottom">
-              {sidebar ? <PanelLeftClose size={18} /> : <PanelLeftOpen size={18} />}
+              {sidebar ? <PanelLeftClose className="size-[18px]" /> : <PanelLeftOpen className="size-[18px]" />}
             </IconButton>
           )}
-          <div className={s.topTitle}>
-            <Link to={`/cursos/${course.id}`} className={s.courseName}>
+          <div className="ml-1 grid min-w-0 leading-tight">
+            <Link to={`/cursos/${course.id}`} className="truncate text-sm font-medium hover:text-brand" viewTransition>
               {course.title}
             </Link>
-            <span className={s.position}>
+            <span className="truncate font-mono text-[11px] text-faint">
               {module.title} · {index + 1} de {course.lessonCount}
             </span>
           </div>
         </div>
-        <div className={s.topRight}>
-          <div className={s.topProgress}>
-            <ProgressBar value={p.pct} label={`Progresso no curso: ${p.pct}%`} />
-            <span>{p.pct}%</span>
+        <div className="flex items-center gap-1">
+          <div className="mr-2 hidden items-center gap-2.5 sm:flex">
+            <ProgressBar value={p.pct} label={`Progresso no curso: ${p.pct}%`} className="w-28" />
+            <span className="w-9 font-mono text-xs text-muted-foreground">{p.pct}%</span>
           </div>
           <IconButton label={notesOpen ? 'Fechar apontamentos' : 'Apontamentos'} onClick={() => setNotesOpen((v) => !v)} aria-pressed={notesOpen} side="bottom">
-            <NotebookPen size={18} />
+            <NotebookPen className="size-[18px]" />
           </IconButton>
           <IconButton label="Sair para o painel" onClick={() => navigate('/painel', { viewTransition: true })} side="bottom">
-            <X size={18} />
+            <X className="size-[18px]" />
           </IconButton>
         </div>
       </header>
 
-      <div className={s.body} data-sidebar={showSidebar || undefined} data-notes={notesOpen || undefined}>
-        {showSidebar && <aside className={s.sidebar}>{outline}</aside>}
+      <div className={cn('grid min-h-0', showSidebar && notesOpen ? 'grid-cols-[288px_minmax(0,1fr)_320px]' : showSidebar ? 'grid-cols-[288px_minmax(0,1fr)]' : notesOpen ? 'grid-cols-[minmax(0,1fr)_320px] max-md:grid-cols-1' : 'grid-cols-1')}>
+        {showSidebar && <aside className="td-reveal td-from-left overflow-y-auto border-r bg-raised">{outline}</aside>}
 
-        <main id="conteudo" ref={contentRef} className={s.content} tabIndex={-1} data-type={lesson.type}>
+        <main id="conteudo" ref={contentRef} className={cn('min-h-0 overflow-y-auto outline-none', notesOpen && 'max-md:hidden')} tabIndex={-1}>
           {isPractice ? (
             <Playground
               exercise={lesson.exercise}
               courseId={course.id}
               next={{ label: nextLabel, onClick: goNext }}
               headerSlot={
-                <span className={s.practiceKicker}>
-                  <T.icon size={14} aria-hidden /> {T.label} · {module.title}
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                  <T.icon className="size-3.5" aria-hidden /> {T.label} · {module.title}
                 </span>
               }
             />
@@ -181,27 +176,27 @@ export default function Learning() {
       </div>
 
       {/* ───────── Barra inferior ───────── */}
-      <footer className={s.bottom}>
-        <Button variant="ghost" icon={ArrowLeft} onClick={() => prev && go(prev)} disabled={!prev} className={s.navBtn}>
-          <span className={s.navText}>{prev ? prev.title : 'Início do curso'}</span>
+      <footer className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 border-t bg-card px-2 sm:px-3">
+        <Button variant="ghost" icon={ArrowLeft} onClick={() => prev && go(prev)} disabled={!prev} className="max-w-full justify-self-start">
+          <span className="hidden truncate sm:inline">{prev ? prev.title : 'Início do curso'}</span>
         </Button>
 
-        <div className={s.center}>
+        <div className="flex justify-center">
           {isPractice ? (
-            <span className={s.practiceState} data-done={done || undefined}>
+            <span className={cn('inline-flex items-center gap-2 text-[13px]', done ? 'text-success' : 'text-muted-foreground')}>
               {done ? (
                 <>
-                  <CircleCheck size={16} aria-hidden /> Exercício resolvido
+                  <CircleCheck className="size-4" aria-hidden /> Exercício resolvido
                 </>
               ) : (
                 'Passa todos os testes para concluir'
               )}
             </span>
           ) : lesson.type === 'quiz' ? (
-            <span className={s.practiceState} data-done={done || undefined}>
+            <span className={cn('inline-flex items-center gap-2 text-[13px]', done ? 'text-success' : 'text-muted-foreground')}>
               {done ? (
                 <>
-                  <CircleCheck size={16} aria-hidden /> Quiz concluído
+                  <CircleCheck className="size-4" aria-hidden /> Quiz concluído
                 </>
               ) : (
                 'Acerta 60% para concluir'
@@ -214,24 +209,22 @@ export default function Learning() {
           )}
         </div>
 
-        <Button variant={done ? 'primary' : 'ghost'} iconRight={ArrowRight} onClick={goNext} className={s.navBtn}>
-          <span className={s.navText}>{next ? next.title : 'Voltar ao curso'}</span>
+        <Button variant={done ? 'primary' : 'ghost'} iconRight={ArrowRight} onClick={goNext} className="max-w-full justify-self-end">
+          <span className="hidden truncate sm:inline">{next ? next.title : 'Voltar ao curso'}</span>
         </Button>
       </footer>
 
       {/* ───────── Gaveta mobile ───────── */}
-      {isNarrow && drawer && (
-        <div className={s.drawerBackdrop} onMouseDown={(e) => e.target === e.currentTarget && setDrawer(false)}>
-          <div className={s.drawer} role="dialog" aria-modal="true" aria-label="Aulas do curso">
-            <div className={s.drawerHead}>
-              <strong>{course.title}</strong>
-              <IconButton label="Fechar" onClick={() => setDrawer(false)} tooltip={false}>
-                <X size={18} />
-              </IconButton>
+      {isNarrow && (
+        <Sheet open={drawer} onOpenChange={setDrawer}>
+          <SheetContent side="left" className="w-[88vw] gap-0 overflow-y-auto bg-raised p-0 sm:max-w-sm">
+            <div className="flex h-14 items-center border-b px-4 pr-12">
+              <SheetTitle className="truncate text-sm font-semibold">{course.title}</SheetTitle>
+              <SheetDescription className="sr-only">Aulas do curso</SheetDescription>
             </div>
             {outline}
-          </div>
-        </div>
+          </SheetContent>
+        </Sheet>
       )}
     </div>
   )
@@ -242,34 +235,34 @@ function LessonBody({ course, lesson, onNext, nextLabel }) {
   const T = LESSON_TYPES[lesson.type]
   const related = course.lessonList.filter((l) => l.moduleId === lesson.moduleId && l.type === 'pratica' && l.id !== lesson.id)
   const header = (
-    <header className={s.lessonHead}>
-      <div className={s.lessonKicker}>
+    <header className="grid gap-4">
+      <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
         <Tag>
-          <T.icon size={12} aria-hidden /> {T.label}
+          <T.icon className="size-3" aria-hidden /> {T.label}
         </Tag>
-        {lesson.duration && <span>{formatDuration(lesson.duration)}</span>}
+        {lesson.duration && <span className="font-mono text-xs">{formatDuration(lesson.duration)}</span>}
         {lesson.source && lesson.source !== 'hellodev' && (
           <Tag tone="warn">
-            <ExternalLink size={12} aria-hidden /> {authors[lesson.source].name}
+            <ExternalLink className="size-3" aria-hidden /> {authors[lesson.source].name}
           </Tag>
         )}
       </div>
-      <h1>{lesson.title}</h1>
+      <h1 className="text-[clamp(2rem,1.5rem+2vw,2.9rem)] leading-[1.08] tracking-[-0.025em]">{lesson.title}</h1>
     </header>
   )
 
   const footer = related.length > 0 && (
-    <section className={s.related} aria-labelledby="praticar">
-      <h2 id="praticar" className="label">
+    <section className="mt-4 border-t pt-8" aria-labelledby="praticar">
+      <h2 id="praticar" className="eyebrow mb-3 font-mono tracking-[0.08em]">
         Praticar este tema
       </h2>
-      <ul>
+      <ul className="grid gap-2">
         {related.map((l) => (
           <li key={l.id}>
-            <Link to={`/aprender/${course.id}/${l.id}`} className={s.relatedItem} viewTransition>
-              <span>{l.title}</span>
-              <small>{l.exercise ? `${l.exercise.difficulty === 'avancado' ? 'Avançado' : l.exercise.difficulty === 'intermedio' ? 'Intermédio' : 'Iniciante'} · ${l.duration} min` : ''}</small>
-              <ArrowRight size={16} aria-hidden />
+            <Link to={`/aprender/${course.id}/${l.id}`} className="lift group grid grid-cols-[1fr_auto_auto] items-center gap-4 rounded-lg border bg-card px-4 py-3 hover:border-brand-line" viewTransition>
+              <span className="font-medium">{l.title}</span>
+              <small className="font-mono text-xs text-muted-foreground">{l.exercise ? `${l.exercise.difficulty === 'avancado' ? 'Avançado' : l.exercise.difficulty === 'intermedio' ? 'Intermédio' : 'Iniciante'} · ${l.duration} min` : ''}</small>
+              <ArrowRight className="size-4 text-faint transition-colors group-hover:text-brand" aria-hidden />
             </Link>
           </li>
         ))}
@@ -279,15 +272,15 @@ function LessonBody({ course, lesson, onNext, nextLabel }) {
 
   if (lesson.type === 'conceito') {
     return (
-      <div className={s.concept}>
-        <article className={s.conceptText}>
+      <div key={lesson.id} className="td-reveal td-from-bottom grid min-h-full lg:grid-cols-[minmax(0,1fr)_minmax(380px,0.9fr)]">
+        <article className="grid w-full max-w-[680px] content-start gap-8 justify-self-end px-5 pt-10 pb-24 sm:px-10">
           {header}
-          <div className={s.flow}>
+          <div>
             <Blocks blocks={lesson.blocks} />
           </div>
           {footer}
         </article>
-        <div className={s.conceptTry}>
+        <div className="border-t bg-background p-4 sm:p-5 lg:sticky lg:top-0 lg:h-[calc(100svh-120px)] lg:overflow-y-auto lg:border-t-0 lg:border-l [&>section]:my-0">
           <TrySandbox lessonId={lesson.id} initial={lesson.sandbox} />
         </div>
       </div>
@@ -296,9 +289,9 @@ function LessonBody({ course, lesson, onNext, nextLabel }) {
 
   if (lesson.type === 'quiz') {
     return (
-      <article className={s.reading}>
+      <article key={lesson.id} className="td-reveal td-from-bottom mx-auto grid max-w-[720px] gap-8 px-5 pt-10 pb-24 sm:px-10">
         {header}
-        <p className={s.quizIntro}>Verificação rápida. Responde a todas e vê as explicações — erra à vontade, o objetivo é perceber.</p>
+        <p className="-mt-4 text-muted-foreground">Verificação rápida. Responde a todas e vê as explicações — erra à vontade, o objetivo é perceber.</p>
         <Quiz courseId={course.id} lessonId={lesson.id} questions={lesson.quiz} onNext={onNext} nextLabel={nextLabel} />
       </article>
     )
@@ -307,20 +300,20 @@ function LessonBody({ course, lesson, onNext, nextLabel }) {
   if (lesson.type === 'externa') {
     const a = authors[lesson.source]
     return (
-      <article className={s.reading}>
+      <article key={lesson.id} className="td-reveal td-from-bottom mx-auto grid max-w-[720px] gap-8 px-5 pt-10 pb-24 sm:px-10">
         {header}
-        <aside className={s.sourceCard} aria-label="Sobre a fonte">
-          <span className="label">Conteúdo externo</span>
+        <aside className="grid gap-2 rounded-xl border border-warning/30 bg-warning-soft p-5" aria-label="Sobre a fonte">
+          <span className="eyebrow text-warning!">Conteúdo externo</span>
           <p>
-            <strong>{a.name}</strong>
+            <strong className="font-semibold">{a.name}</strong>
             {a.person !== a.name && <> · {a.person}</>}
           </p>
-          <p className={s.sourceNote}>{a.note} O Hello Dev escreveu este guia e aponta para o material original; não reproduz as aulas.</p>
-          <a href={a.url} target="_blank" rel="noreferrer noopener" className={s.sourceLink}>
-            Página do autor <ExternalLink size={13} aria-hidden />
+          <p className="text-sm leading-relaxed text-muted-foreground">{a.note} O Hello Dev escreveu este guia e aponta para o material original; não reproduz as aulas.</p>
+          <a href={a.url} target="_blank" rel="noreferrer noopener" className="text-link w-fit text-sm">
+            Página do autor <ExternalLink className="size-3.5" aria-hidden />
           </a>
         </aside>
-        <div className={s.flow}>
+        <div>
           <Blocks blocks={lesson.blocks} />
         </div>
         {footer}
@@ -329,9 +322,9 @@ function LessonBody({ course, lesson, onNext, nextLabel }) {
   }
 
   return (
-    <article className={s.reading}>
+    <article key={lesson.id} className="td-reveal td-from-bottom mx-auto grid max-w-[720px] gap-8 px-5 pt-10 pb-24 sm:px-10">
       {header}
-      <div className={s.flow}>
+      <div>
         <Blocks blocks={lesson.blocks} />
       </div>
       {footer}
@@ -363,21 +356,21 @@ function NotesPanel({ course, lesson, onClose }) {
   }
 
   return (
-    <aside className={s.notes} aria-label="Apontamentos">
-      <div className={s.notesHead}>
-        <div>
-          <strong>Apontamentos</strong>
-          <span className={s.notesSub}>{lesson.title}</span>
+    <aside className="td-reveal td-from-right flex min-h-0 flex-col border-l bg-raised" aria-label="Apontamentos">
+      <div className="flex items-start justify-between gap-2 border-b p-4 pr-2">
+        <div className="grid min-w-0">
+          <strong className="text-sm font-semibold">Apontamentos</strong>
+          <span className="truncate text-xs text-muted-foreground">{lesson.title}</span>
         </div>
         <IconButton label="Fechar apontamentos" onClick={onClose} tooltip={false}>
-          <X size={16} />
+          <X className="size-4" />
         </IconButton>
       </div>
       <label htmlFor="notes" className="sr-only">
         Apontamentos desta aula
       </label>
-      <textarea id="notes" className={s.notesArea} value={text} onChange={(e) => onChange(e.target.value)} placeholder="Escreve o que queres lembrar desta aula. Guardado automaticamente neste dispositivo." maxLength={4000} />
-      <div className={s.notesFoot}>
+      <textarea id="notes" className="min-h-0 flex-1 resize-none bg-transparent p-4 text-sm leading-relaxed outline-none placeholder:text-faint" value={text} onChange={(e) => onChange(e.target.value)} placeholder="Escreve o que queres lembrar desta aula. Guardado automaticamente neste dispositivo." maxLength={4000} />
+      <div className="flex justify-between border-t px-4 py-2.5 font-mono text-[11px] text-faint">
         <span aria-live="polite">{saved ? (text ? 'Guardado' : '') : 'A guardar…'}</span>
         <span>{text.length}/4000</span>
       </div>
