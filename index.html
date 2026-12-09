@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#071426" />
-    <meta name="description" content="Hello Dev — aprende programação a escrever código desde a primeira aula. Cursos, exercícios com testes reais e um playground no browser." />
+    <meta name="theme-color" content="#0f1722" />
+    <meta name="description" content="Cursos de programação em português com exercícios corrigidos no browser. Sem conta e sem instalar nada." />
     <meta property="og:title" content="Hello Dev — aprende a programar a escrever código" />
     <meta property="og:description" content="Cursos estruturados, exercícios com testes e um playground de código integrado nas aulas." />
     <script>
@@ -14,7 +14,7 @@
         var t = (JSON.parse(localStorage.getItem('hellodev:v1') || '{}').prefs || {}).theme || 'system'
         if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
         document.documentElement.dataset.theme = t
-        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f5f9ff')
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
       } catch (e) {}
     </script>
     <title>Hello Dev — aprende a programar a escrever código</title>

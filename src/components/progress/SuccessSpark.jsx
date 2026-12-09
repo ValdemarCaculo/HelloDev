@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import ClickSpark from '../reactbits/ClickSpark'
 
-/* ClickSpark do React Bits disparado só quando um exercício passa (não em cada clique) */
+// Faíscas quando um exercício passa (não em cada clique)
 export default function SuccessSpark({ trigger, color = '#7cc8ff' }) {
   const ref = useRef(null)
   useEffect(() => {

@@ -7,7 +7,7 @@ import { useProgress } from '../../context/ProgressContext'
 import StatusMark from '../reactbits/StatusMark'
 import { cn } from '@/lib/utils'
 
-/* Módulos com a receita "Accordion expand" do transitions.dev e o StatusMark do React Bits em cada aula */
+// Módulos que abrem e fecham, com o estado de cada aula
 export default function ModuleList({ course }) {
   const { state } = useProgress()
   const [open, setOpen] = useState(() => {

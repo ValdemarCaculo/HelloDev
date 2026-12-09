@@ -1,7 +1,4 @@
-/*
-  Notificações com a receita "Toast open / close" do transitions.dev:
-  sobem com fade + desfoque cruzado; entram no relógio lento e saem no rápido.
-*/
+// Notificações (toasts) no canto do ecrã
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { Award, CircleAlert, CircleCheck, Info, X } from 'lucide-react'
 import { cn } from '@/lib/utils'

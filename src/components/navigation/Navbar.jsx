@@ -1,14 +1,11 @@
 import { useEffect, useState } from 'react'
-import { useSlidingPill } from '../../hooks/useSlidingPill'
 import { NavLink, useLocation } from 'react-router-dom'
 import { Flame, Menu, Moon, Sun, Zap } from 'lucide-react'
 import Logo from './Logo'
 import { Avatar, Button, IconButton, Tooltip } from '../ui'
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '../ui/sheet'
-import Counter from '../reactbits/Counter'
 import { useProgress } from '../../context/ProgressContext'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
-import { useShown } from '../../hooks/useShown'
 import { cn } from '@/lib/utils'
 
 const LINKS = [
@@ -18,15 +15,16 @@ const LINKS = [
   { to: '/painel', label: 'Painel' },
 ]
 
-/* Pílula que desliza para o link ativo: receita "Tabs sliding" do transitions.dev */
-function NavPills() {
-  const { pathname } = useLocation()
-  const { bar, pill } = useSlidingPill('a[aria-current="page"]', [pathname])
+function NavLinks() {
   return (
-    <nav aria-label="Principal" ref={bar} className="t-tabs hidden rounded-md! bg-transparent! md:inline-flex!">
-      <span ref={pill} className="t-tabs-pill h-[34px]! rounded-[5px]! opacity-0" aria-hidden />
+    <nav aria-label="Principal" className="hidden h-full items-stretch gap-1 md:flex">
       {LINKS.map((l) => (
-        <NavLink key={l.to} to={l.to} viewTransition className="t-tab inline-flex h-[34px]! items-center rounded-[5px]! px-3.5! text-sm font-medium">
+        <NavLink
+          key={l.to}
+          to={l.to}
+          viewTransition
+          className="relative inline-flex items-center px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:bottom-0 aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-primary"
+        >
           {l.label}
         </NavLink>
       ))}
@@ -40,32 +38,17 @@ export default function Navbar() {
   const theme = state.prefs.theme === 'system' ? (systemLight ? 'light' : 'dark') : state.prefs.theme
   const nextTheme = theme === 'light' ? 'dark' : 'light'
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
   const hasProgress = state.xp > 0 || Object.keys(state.enrolled).length > 0
-  const menuShown = useShown([open])
 
   useEffect(() => setOpen(false), [location.pathname])
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   return (
-    <header
-      className={cn(
-        'sticky top-0 z-50 h-(--nav-h) border-b border-transparent backdrop-blur-md transition-[border-color,background-color] duration-(--duration-fast)',
-        scrolled ? 'border-border bg-(--nav-bg)' : 'bg-background/40',
-      )}
-    >
-      <div className="wrap grid h-full grid-cols-[1fr_auto_1fr] items-center gap-4">
-        <div className="justify-self-start">
-          <Logo />
-        </div>
-        <NavPills />
-        <div className="col-start-3 flex items-center gap-1.5 justify-self-end">
+    <header className="sticky top-0 z-50 h-(--nav-h) border-b bg-(--nav-bg)">
+      <div className="wrap flex h-full items-center gap-8">
+        <Logo />
+        <NavLinks />
+        <div className="ml-auto flex items-center gap-1.5">
           <IconButton label={nextTheme === 'light' ? 'Mudar para modo claro' : 'Mudar para modo escuro'} side="bottom" onClick={() => updatePrefs({ theme: nextTheme })}>
             {theme === 'light' ? <Moon className="size-[17px]" aria-hidden /> : <Sun className="size-[17px]" aria-hidden />}
           </IconButton>
@@ -83,10 +66,10 @@ export default function Navbar() {
               <Tooltip text={`Nível ${stats.level}`} side="bottom">
                 <span className="hidden h-9 items-center gap-1.5 rounded-md border px-2.5 font-mono text-[13px] text-brand sm:inline-flex" tabIndex={0} aria-label={`${state.xp} XP`}>
                   <Zap className="size-3.5" aria-hidden />
-                  <Counter value={state.xp} fontSize={13} locale="pt-PT" intro={false} />
+                  <span className="tabular-nums">{state.xp.toLocaleString('pt-PT')}</span>
                 </span>
               </Tooltip>
-              <NavLink to="/perfil" className="ml-1 grid size-10 place-items-center rounded-full transition-transform hover:-translate-y-px" aria-label="O meu perfil" viewTransition>
+              <NavLink to="/perfil" className="ml-1 grid size-10 place-items-center rounded-full" aria-label="O meu perfil" viewTransition>
                 <Avatar name={state.user.name || 'Estudante'} color={state.user.avatar} size={30} />
               </NavLink>
             </>
@@ -107,15 +90,9 @@ export default function Navbar() {
               <div className="flex h-(--nav-h) items-center border-b px-4">
                 <Logo />
               </div>
-              <nav aria-label="Menu móvel" className={cn('t-stagger flex flex-col px-2 py-4', open && menuShown && 'is-shown')}>
-                {[...LINKS, { to: '/perfil', label: 'Perfil' }].map((l, i) => (
-                  <NavLink
-                    key={l.to}
-                    to={l.to}
-                    className="t-stagger-line flex min-h-14 items-baseline gap-4 rounded-md px-3 py-3 font-display text-2xl aria-[current=page]:text-brand"
-                    style={{ transitionDelay: `calc(var(--stagger-stagger) * ${i})` }}
-                  >
-                    <span className="eyebrow">0{i + 1}</span>
+              <nav aria-label="Menu móvel" className="flex flex-col px-2 py-3">
+                {[...LINKS, { to: '/perfil', label: 'Perfil' }].map((l) => (
+                  <NavLink key={l.to} to={l.to} className="flex min-h-12 items-center rounded-md px-3 text-[17px] font-medium hover:bg-accent aria-[current=page]:text-brand">
                     {l.label}
                   </NavLink>
                 ))}

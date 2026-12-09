@@ -11,7 +11,6 @@ const ex = exerciseById.saudacao
 /* Começa com um erro de propósito: falta a vírgula. O visitante executa, vê o diff e corrige. */
 const START = "function saudacao(nome) {\n  return 'Olá ' + nome + '!'\n}\n"
 
-/* O produto a sério, numa janela: editor, testes e diff (Taste Skill: o herói mostra a UI real) */
 export default function HeroDemo() {
   const [code, setCode] = useState(START)
   const [res, setRes] = useState(null)
@@ -31,21 +30,16 @@ export default function HeroDemo() {
   const firstFail = res?.results.find((r) => !r.pass)
 
   return (
-    <div className="overflow-hidden rounded-xl border bg-card shadow-2xl shadow-black/40" aria-label="Demonstração interativa do playground">
+    <div className="overflow-hidden rounded-lg border bg-card shadow-sm" aria-label="Demonstração interativa do playground">
       <div className="flex h-10 items-center gap-3 border-b bg-raised px-3.5">
-        <span className="flex gap-1.5" aria-hidden>
-          <i className="size-2.5 rounded-full bg-surface-3" />
-          <i className="size-2.5 rounded-full bg-surface-3" />
-          <i className="size-2.5 rounded-full bg-surface-3" />
-        </span>
-        <span className="truncate font-mono text-xs text-muted-foreground">
+        <span className="truncate text-xs text-muted-foreground">
           JavaScript Essencial <span className="text-faint">/</span> A primeira função
         </span>
         <ProgressBar value={res?.passed ? 18 : 12} label="Progresso no curso" className="ml-auto w-20" />
       </div>
 
       <div className="border-b px-4 py-3">
-        <span className="eyebrow">Exercício 02</span>
+        <span className="text-xs font-semibold text-muted-foreground">Exercício 2 de 5</span>
         <p className="mt-1 text-sm">
           Escreve <code className="inline-code">saudacao(nome)</code> que devolve <code className="inline-code">Olá, nome!</code>
         </p>

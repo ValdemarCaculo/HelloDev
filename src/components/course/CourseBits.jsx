@@ -8,7 +8,7 @@ import { courseProgress } from '../../utils/stats'
 import { IconButton, ProgressBar, Tag } from '../ui'
 import { cn } from '@/lib/utils'
 
-/* Ícones reais de cada tecnologia, nas cores da marca (Taste Skill, regra 7) */
+// Ícone de cada tecnologia, na cor da marca
 const LANGS = {
   JavaScript: { Icon: SiJavascript, color: '#F7DF1E' },
   HTML: { Icon: SiHtml5, color: '#E34F26' },

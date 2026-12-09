@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
-/* Liga a classe .is-shown das receitas do transitions.dev um frame depois de montar,
-   para a transição correr a partir do estado inicial. */
+// Fica true um frame depois de montar, para a transição de entrada
+// partir do estado inicial.
 export function useShown(deps = []) {
   const [shown, setShown] = useState(false)
   useEffect(() => {

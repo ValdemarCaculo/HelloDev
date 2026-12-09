@@ -10,7 +10,7 @@
 */
 
 export const lessons = {
-  /* ───────────── Lógica de Programação ───────────── */
+  // Lógica de Programação
   'lp-algoritmo': {
     title: 'O que é um algoritmo',
     type: 'leitura',
@@ -134,7 +134,7 @@ export const lessons = {
     ],
   },
 
-  /* ───────────── JavaScript Essencial ───────────── */
+  // JavaScript Essencial
   'js-funcoes': {
     title: 'Funções: dar nome a um passo',
     type: 'conceito',
@@ -239,7 +239,7 @@ export const lessons = {
     ],
   },
 
-  /* ───────────── HTML e CSS ───────────── */
+  // HTML e CSS
   'hc-browser': {
     title: 'Como um browser lê HTML',
     type: 'leitura',
@@ -281,7 +281,7 @@ export const lessons = {
     ],
   },
 
-  /* ───────────── Git e GitHub ───────────── */
+  // Git e GitHub
   'git-porque': {
     title: 'Porque usar Git',
     type: 'leitura',
@@ -325,7 +325,7 @@ export const lessons = {
     ],
   },
 
-  /* ───────────── Algoritmos e Estruturas de Dados ───────────── */
+  // Algoritmos e Estruturas de Dados
   'ae-bigo': {
     title: 'Complexidade sem medo',
     type: 'leitura',
@@ -375,7 +375,7 @@ export const lessons = {
     ],
   },
 
-  /* ───────────── POO ───────────── */
+  // POO
   'poo-classes': {
     title: 'Classes: moldes para objetos',
     type: 'conceito',
@@ -428,7 +428,7 @@ export const lessons = {
     ],
   },
 
-  /* ───────────── Cursos curados (externos) ───────────── */
+  // Cursos curados (externos)
   'jb-sobre': {
     title: 'Sobre o curso e onde o encontrar',
     type: 'externa',

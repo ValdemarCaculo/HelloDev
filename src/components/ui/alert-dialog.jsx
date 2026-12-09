@@ -34,7 +34,7 @@ function AlertDialogOverlay({
     <AlertDialogPrimitive.Overlay
       data-slot="alert-dialog-overlay"
       className={cn(
-        "fixed inset-0 z-50 td-overlay bg-overlay backdrop-blur-[2px]",
+        "fixed inset-0 z-50 td-overlay bg-overlay",
         className
       )}
       {...props}

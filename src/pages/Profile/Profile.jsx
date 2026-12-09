@@ -12,8 +12,6 @@ import { LangMark } from '../../components/course/CourseBits'
 import AchievementIcon from '../../components/progress/AchievementIcon'
 import { validateName } from '../../components/progress/NameModal'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
-import { useShown } from '../../hooks/useShown'
-import Counter from '../../components/reactbits/Counter'
 import { cn } from '@/lib/utils'
 
 const H2 = 'mb-4 flex items-baseline gap-2 text-xl'
@@ -30,7 +28,6 @@ export default function Profile() {
   const [touched, setTouched] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
   const nameError = touched ? validateName(draft.name) : null
-  const shown = useShown()
 
   const save = (e) => {
     e.preventDefault()
@@ -58,8 +55,7 @@ export default function Profile() {
 
   return (
     <div className="wrap grid gap-14 pt-12 pb-24">
-      {/* ───────── Identidade ───────── */}
-      <header className={cn('t-stagger grid gap-8 border-b pb-10 md:grid-cols-[1fr_auto] md:items-center', shown && 'is-shown')}>
+      <header className="grid gap-8 border-b pb-10 md:grid-cols-[1fr_auto] md:items-center">
         {editing ? (
           <form className="grid max-w-md gap-5" onSubmit={save} noValidate>
             <fieldset>
@@ -85,7 +81,7 @@ export default function Profile() {
             </div>
           </form>
         ) : (
-          <div className="t-stagger-line flex! flex-wrap items-center gap-5">
+          <div className="flex! flex-wrap items-center gap-5">
             <Avatar name={state.user.name || 'Estudante'} color={state.user.avatar} size={72} />
             <div className="grid gap-1">
               <h1 className="text-[clamp(2rem,1.5rem+2vw,2.8rem)] leading-tight">{state.user.name || 'Estudante'}</h1>
@@ -96,24 +92,23 @@ export default function Profile() {
             </div>
           </div>
         )}
-        <div className="t-stagger-line t-stagger-line--2 flex! items-center gap-5 rounded-xl border bg-card p-5">
+        <div className="flex! items-center gap-5 rounded-lg border bg-card p-5">
           <ProgressRing value={stats.levelProgress * 100} size={84} stroke={6} label={`Nível ${stats.level}`}>
             <span className="font-display text-2xl font-medium">{stats.level}</span>
           </ProgressRing>
           <div className="grid gap-0.5">
             <span className="eyebrow">Nível {stats.level}</span>
-            <strong className="flex items-baseline gap-1 font-display text-3xl font-medium text-brand"><Counter value={stats.xp} fontSize={30} locale="pt-PT" /> XP</strong>
+            <strong className="flex items-baseline gap-1 font-display text-3xl font-medium text-brand">{stats.xp.toLocaleString('pt-PT')} XP</strong>
             <span className="text-[13px] text-muted-foreground">{250 - (stats.xp % 250)} XP para o nível {stats.level + 1}</span>
           </div>
         </div>
       </header>
 
-      {/* ───────── Estatísticas ───────── */}
       <section aria-labelledby="stats">
         <h2 id="stats" className="sr-only">
           Estatísticas
         </h2>
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-4">
           {statItems.map(([k, v]) => (
             <div key={k} className="grid gap-1 bg-card p-5">
               <dt className="text-[13px] text-muted-foreground">{k}</dt>
@@ -169,7 +164,6 @@ export default function Profile() {
         </section>
       </div>
 
-      {/* ───────── Conquistas ───────── */}
       <section aria-labelledby="conquistas-t" id="conquistas" className="scroll-mt-24">
         <h2 id="conquistas-t" className={H2}>
           Conquistas <span className={COUNT}>{Object.keys(state.unlocked).length}/{achievements.length}</span>
@@ -178,7 +172,7 @@ export default function Profile() {
           {achievements.map((a) => {
             const at = state.unlocked[a.id]
             return (
-              <li key={a.id} className={cn('grid grid-cols-[auto_1fr] items-start gap-3 rounded-xl border p-4', at ? 'bg-card' : 'border-dashed bg-transparent opacity-70')}>
+              <li key={a.id} className={cn('grid grid-cols-[auto_1fr] items-start gap-3 rounded-lg border p-4', at ? 'bg-card' : 'border-dashed bg-transparent opacity-70')}>
                 <span className={cn('grid size-10 place-items-center rounded-md', at ? 'bg-warning-soft text-warning' : 'bg-muted text-faint')}>{at ? <AchievementIcon name={a.icon} size={18} /> : <Lock className="size-4" aria-hidden />}</span>
                 <span className="grid gap-0.5">
                   <strong className="text-sm font-semibold">{a.title}</strong>
@@ -192,13 +186,12 @@ export default function Profile() {
         </ul>
       </section>
 
-      {/* ───────── Exercícios resolvidos ───────── */}
       <section aria-labelledby="resolvidos">
         <h2 id="resolvidos" className={H2}>
           Exercícios resolvidos <span className={COUNT}>{solved.length}</span>
         </h2>
         {solved.length ? (
-          <ul className="overflow-hidden rounded-xl border bg-card">
+          <ul className="overflow-hidden rounded-lg border bg-card">
             {solved.map(([id, r]) => {
               const ex = exerciseById[id]
               if (!ex) return null
@@ -222,10 +215,9 @@ export default function Profile() {
         )}
       </section>
 
-      {/* ───────── Preferências ───────── */}
       <section aria-labelledby="prefs">
         <h2 id="prefs" className={H2}>Preferências</h2>
-        <div className="divide-y rounded-xl border bg-card [&>div]:flex [&>div]:flex-wrap [&>div]:items-center [&>div]:justify-between [&>div]:gap-4 [&>div]:p-5 [&_strong]:block [&_strong]:text-sm [&_strong]:font-semibold [&_p]:mt-0.5 [&_p]:text-[13px] [&_p]:text-muted-foreground">
+        <div className="divide-y rounded-lg border bg-card [&>div]:flex [&>div]:flex-wrap [&>div]:items-center [&>div]:justify-between [&>div]:gap-4 [&>div]:p-5 [&_strong]:block [&_strong]:text-sm [&_strong]:font-semibold [&_p]:mt-0.5 [&_p]:text-[13px] [&_p]:text-muted-foreground">
           <div>
             <div>
               <strong>Tamanho do texto no editor</strong>
@@ -264,7 +256,6 @@ export default function Profile() {
         </div>
       </section>
 
-      {/* ───────── Dados ───────── */}
       <section aria-labelledby="dados">
         <h2 id="dados" className={H2}>Dados locais</h2>
         <p className="mb-4 text-sm text-muted-foreground">Todo o progresso fica no localStorage deste browser. Não há conta nem servidor nesta versão.</p>

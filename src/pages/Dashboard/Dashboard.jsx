@@ -10,12 +10,8 @@ import { courseProgress, nextLesson, relativeTime, isLessonDone } from '../../ut
 import { Button, ProgressBar, ProgressRing, Tag } from '../../components/ui'
 import { CourseMini, LangMark } from '../../components/course/CourseBits'
 import { LESSON_TYPES } from '../../components/lesson/lessonMeta'
-import Counter from '../../components/reactbits/Counter'
-import SpotlightCard from '../../components/reactbits/SpotlightCard'
 import NameModal from '../../components/progress/NameModal'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
-import { useShown } from '../../hooks/useShown'
-import { useTheme } from '../../hooks/useTheme'
 import { cn } from '@/lib/utils'
 
 function greeting() {
@@ -93,10 +89,8 @@ export default function Dashboard() {
     .filter((x) => x.a)
   const recs = recommend(state)
   const name = state.user.name
-  const shown = useShown()
-  const theme = useTheme()
 
-  const panel = 'rounded-xl border bg-card p-5'
+  const panel = 'rounded-lg border bg-card p-5'
   const panelHead = (id, title, link) => (
     <div className="mb-4 flex items-center justify-between gap-3">
       <h2 id={id} className="font-sans text-[15px] font-semibold tracking-normal">
@@ -111,10 +105,10 @@ export default function Dashboard() {
 
   return (
     <div className="wrap grid gap-6 pt-10 pb-24">
-      <header className={cn('t-stagger flex flex-wrap items-end justify-between gap-6 pb-2', shown && 'is-shown')}>
+      <header className="flex flex-wrap items-end justify-between gap-6 pb-2">
         <div>
-          <p className="t-stagger-line eyebrow first-letter:uppercase">{new Date().toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-          <h1 className="t-stagger-line t-stagger-line--2 mt-2 text-[clamp(2rem,1.4rem+2vw,3rem)] leading-tight">
+          <p className="eyebrow first-letter:uppercase">{new Date().toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <h1 className="mt-2 text-[clamp(1.8rem,1.4rem+1.4vw,2.4rem)] leading-tight">
             {greeting()}
             {name ? `, ${name}` : ''}.
           </h1>
@@ -125,10 +119,10 @@ export default function Dashboard() {
           )}
         </div>
         {!isNew && (
-          <dl className="t-stagger-line grid grid-cols-3 divide-x rounded-xl border bg-card" style={{ transitionDelay: 'calc(var(--stagger-stagger) * 2)' }}>
+          <dl className="grid grid-cols-3 divide-x rounded-lg border bg-card">
             {[
-              [Flame, 'Sequência', <><Counter value={stats.streak} fontSize={26} locale="pt-PT" /> <small className="text-xs text-muted-foreground">{stats.streak === 1 ? 'dia' : 'dias'}</small></>, 'text-warning'],
-              [Zap, 'XP', <><Counter value={stats.xp} fontSize={26} locale="pt-PT" /> <small className="text-xs text-muted-foreground">nível {stats.level}</small></>, 'text-brand'],
+              [Flame, 'Sequência', <><span className="text-[26px]">{stats.streak}</span> <small className="text-xs text-muted-foreground">{stats.streak === 1 ? 'dia' : 'dias'}</small></>, 'text-warning'],
+              [Zap, 'XP', <><span className="text-[26px]">{stats.xp.toLocaleString('pt-PT')}</span> <small className="text-xs text-muted-foreground">nível {stats.level}</small></>, 'text-brand'],
               [Clock, 'Estudo', <span className="text-[26px]">{formatDuration(stats.totalMinutes)}</span>, 'text-muted-foreground'],
             ].map(([I, l, v, c]) => (
               <div key={l} className="px-4 py-3 sm:px-5">
@@ -142,9 +136,8 @@ export default function Dashboard() {
         )}
       </header>
 
-      {/* ───────── Próximo passo + semana ───────── */}
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,1fr)]">
-        <SpotlightCard theme={theme} spotlightColor={theme === 'light' ? 'rgba(11,107,203,0.14)' : 'rgba(124,200,255,0.16)'} className="rounded-xl! border! border-brand-line! bg-card! p-6! sm:p-8!">
+        <div className="rounded-lg border bg-card p-6 sm:p-8">
           {next ? (
             <section aria-labelledby="proximo" className="grid gap-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -208,7 +201,7 @@ export default function Dashboard() {
               )}
             </section>
           )}
-        </SpotlightCard>
+        </div>
 
         <section className={cn(panel, 'grid content-between gap-4')} aria-labelledby="semana">
           <div className="flex items-center justify-between">
@@ -234,7 +227,6 @@ export default function Dashboard() {
         </section>
       </div>
 
-      {/* ───────── Segunda linha ───────── */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <section className={panel} aria-labelledby="pendentes">
           {panelHead('pendentes', 'Exercícios pendentes', <Link to="/desafios?estado=pendentes" className={more} viewTransition>Ver todos</Link>)}

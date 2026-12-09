@@ -1,8 +1,4 @@
-/*
-  Primitivas da app, montadas sobre shadcn/ui (Radix + Tailwind).
-  Movimento: transitions.dev (tabs deslizantes, erro com abanão, modal, tooltip).
-  Interruptor: SquishSwitch do React Bits.
-*/
+// Primitivas da app, por cima dos componentes shadcn/ui.
 import { useEffect, useId, useRef, useState } from 'react'
 import { useSlidingPill } from '@/hooks/useSlidingPill'
 import { Link } from 'react-router-dom'
@@ -22,7 +18,7 @@ import SquishSwitch from '../reactbits/SquishSwitch'
 
 export const cx = cn
 
-/* ───────── Button ───────── */
+// Button
 const VARIANT = { primary: 'default', secondary: 'outline', outline: 'outline', ghost: 'ghost', danger: 'destructive', brand: 'brand' }
 
 export function Button({ variant = 'secondary', size, block, to, href, loading, icon: Icon, iconRight: IconRight, children, className, ...rest }) {
@@ -76,7 +72,7 @@ export function IconButton({ label, children, className, tooltip = true, side, .
   )
 }
 
-/* ───────── Tag ───────── */
+// Tag
 const TONES = {
   accent: 'border-brand-line bg-brand-soft text-brand',
   success: 'border-transparent bg-success-soft text-success',
@@ -87,14 +83,14 @@ const TONES = {
 
 export function Tag({ tone, dot, children, className, ...rest }) {
   return (
-    <Badge variant="outline" className={cn('rounded-sm font-mono text-[11px] font-medium tracking-wide', TONES[tone] || 'border-border bg-muted text-muted-foreground', className)} {...rest}>
+    <Badge variant="outline" className={cn('rounded-sm text-xs font-medium', TONES[tone] || 'border-border bg-muted text-muted-foreground', className)} {...rest}>
       {dot && <span className="size-1.5 rounded-full bg-current" aria-hidden />}
       {children}
     </Badge>
   )
 }
 
-/* ───────── Progress ───────── */
+// Progress
 export function ProgressBar({ value = 0, label, className, height }) {
   const v = Math.max(0, Math.min(100, value))
   return <Progress value={v} aria-label={label} className={cn('h-1.5 bg-surface-3 [&>*]:bg-primary [&>*]:duration-500 [&>*]:ease-smooth', className)} style={height ? { height } : undefined} />
@@ -129,7 +125,7 @@ export function ProgressRing({ value = 0, size = 44, stroke = 4, children, label
   )
 }
 
-/* ───────── Modal (Dialog do shadcn + "Modal open / close" do transitions.dev) ───────── */
+// Modal
 export function Modal({ open, onClose, title, description, children, footer }) {
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
@@ -145,7 +141,7 @@ export function Modal({ open, onClose, title, description, children, footer }) {
   )
 }
 
-/* ───────── Tooltip ───────── */
+// Tooltip
 export function Tooltip({ text, children, side = 'top' }) {
   return (
     <UITooltip>
@@ -155,7 +151,7 @@ export function Tooltip({ text, children, side = 'top' }) {
   )
 }
 
-/* ───────── Dropdown (Select do shadcn) ───────── */
+// Dropdown (Select do shadcn)
 export function Dropdown({ label, value, options, onChange, icon: Icon }) {
   return (
     <Select value={String(value)} onValueChange={(v) => onChange(options.find((o) => String(o.value) === v)?.value ?? v)}>
@@ -174,7 +170,7 @@ export function Dropdown({ label, value, options, onChange, icon: Icon }) {
   )
 }
 
-/* ───────── Segmented ("Tabs sliding" do transitions.dev) ───────── */
+// Segmented
 export function Segmented({ value, onChange, options, label, className }) {
   const { bar, pill } = useSlidingPill('[aria-selected="true"]', [value, options.length])
   return (
@@ -198,7 +194,7 @@ export function Segmented({ value, onChange, options, label, className }) {
   )
 }
 
-/* ───────── Empty state ───────── */
+// Empty state
 export function EmptyState({ icon: Icon, title, text, action }) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed px-6 py-14 text-center">
@@ -218,7 +214,7 @@ export function Skeleton({ h = 16, w = '100%', style, className }) {
   return <UISkeleton className={cn('bg-surface-2', className)} style={{ height: h, width: w, ...style }} aria-hidden />
 }
 
-/* ───────── Breadcrumbs ───────── */
+// Breadcrumbs
 export function Breadcrumbs({ items }) {
   return (
     <nav aria-label="Caminho">
@@ -242,7 +238,7 @@ export function Breadcrumbs({ items }) {
   )
 }
 
-/* ───────── Switch (SquishSwitch do React Bits) ───────── */
+// Switch
 export function Switch({ checked, onChange, label, id }) {
   return (
     <SquishSwitch
@@ -262,7 +258,7 @@ export function Switch({ checked, onChange, label, id }) {
   )
 }
 
-/* ───────── Field (Input do shadcn + "Error state shake" do transitions.dev) ───────── */
+// Field (abana quando há erro)
 export function Field({ label, hint, error, id, ...input }) {
   const autoId = useId()
   const fid = id || autoId
@@ -295,7 +291,7 @@ export function Field({ label, hint, error, id, ...input }) {
   )
 }
 
-/* ───────── Avatar ───────── */
+// Avatar
 export const AVATAR_COLORS = ['#7cc8ff', '#a6dbff', '#4fa8e8', '#cfe8ff', '#8fb8e8', '#ffffff']
 
 export function Avatar({ name = '', color = 0, size = 32 }) {

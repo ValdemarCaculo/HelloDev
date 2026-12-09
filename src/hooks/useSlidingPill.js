@@ -1,10 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 
-/*
-  Orquestração da receita "Tabs sliding" do transitions.dev:
-  escreve offsetLeft/offsetWidth do separador ativo na pílula. No primeiro
-  frame e ao redimensionar, posiciona sem transição.
-*/
+// Põe a "pílula" das tabs por baixo do separador ativo.
+// No primeiro frame e ao redimensionar, posiciona sem transição.
 export function useSlidingPill(selector = '[aria-selected="true"]', deps = []) {
   const bar = useRef(null)
   const pill = useRef(null)

@@ -17,7 +17,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery'
 const FILE = { javascript: 'solucao.js', html: 'index.html' }
 const TAB = 't-tab inline-flex items-center gap-1.5 rounded-[5px]! text-[13px] font-medium whitespace-nowrap'
 
-/* "Success check" do transitions.dev: o visto desenha-se quando todos os testes passam */
+// O visto desenha-se quando todos os testes passam
 function SuccessCheck() {
   const ref = useRef(null)
   useEffect(() => {
@@ -148,7 +148,7 @@ export default function Playground({ exercise, courseId, next, headerSlot }) {
   const passCount = result?.results.filter((r) => r.pass).length ?? 0
   const total = exercise.tests?.length ?? 0
 
-  /* ───────── Enunciado ───────── */
+  // Enunciado
   const brief = (
     <section className="flex max-w-[64ch] flex-col gap-6 px-5 pt-7 pb-10 sm:px-8" aria-label="Enunciado">
       {headerSlot}
@@ -231,7 +231,7 @@ export default function Playground({ exercise, courseId, next, headerSlot }) {
     </section>
   )
 
-  /* ───────── Exercício de resposta fechada ───────── */
+  // Exercício de resposta fechada
   if (exercise.kind === 'logic') {
     const lang = exercise.language === 'git' ? 'shell' : exercise.language
     return (
@@ -283,7 +283,7 @@ export default function Playground({ exercise, courseId, next, headerSlot }) {
     )
   }
 
-  /* ───────── Editor + resultado ───────── */
+  // Editor + resultado
   const editorPanel = (
     <section className="flex min-h-0 flex-col bg-raised" aria-label="Editor">
       <div className="flex h-12 flex-none items-center justify-between gap-2 border-b bg-card pr-2 pl-3.5">

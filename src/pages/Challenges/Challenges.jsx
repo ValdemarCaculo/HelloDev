@@ -5,7 +5,6 @@ import { exercises, DIFFICULTY, KIND, TOPICS, xpFor } from '../../data/exercises
 import { useProgress } from '../../context/ProgressContext'
 import { Button, Dropdown, EmptyState, ProgressBar, Segmented } from '../../components/ui'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
-import { useShown } from '../../hooks/useShown'
 import StatusMark from '../../components/reactbits/StatusMark'
 import { cn } from '@/lib/utils'
 
@@ -15,7 +14,6 @@ export default function Challenges() {
   useDocumentTitle('Desafios')
   const { state } = useProgress()
   const [params, setParams] = useSearchParams()
-  const shown = useShown()
   const diff = params.get('nivel') || 'todos'
   const status = params.get('estado') || 'todos'
   const topic = params.get('tema') || 'todos'
@@ -58,12 +56,12 @@ export default function Challenges() {
 
   return (
     <div className="wrap pt-12 pb-24">
-      <header className={cn('t-stagger grid gap-8 border-b pb-10 lg:grid-cols-[1fr_auto] lg:items-end', shown && 'is-shown')}>
+      <header className="grid gap-8 border-b pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
-          <h1 className="t-stagger-line text-[clamp(2.2rem,1.6rem+2.4vw,3.4rem)] leading-none">Desafios</h1>
-          <p className="t-stagger-line t-stagger-line--2 mt-3 max-w-[56ch] text-muted-foreground">Exercícios independentes para treinar. Cada um tem enunciado, exemplos, testes e uma solução explicada.</p>
+          <h1 className="text-[clamp(1.8rem,1.4rem+1.4vw,2.4rem)] leading-tight">Desafios</h1>
+          <p className="mt-3 max-w-[56ch] text-muted-foreground">Exercícios independentes para treinar. Cada um tem enunciado, exemplos, testes e uma solução explicada.</p>
         </div>
-        <div className="t-stagger-line grid! grid-cols-2 gap-3 sm:min-w-[400px] [&>div]:grid [&>div]:gap-2 [&>div]:rounded-xl [&>div]:border [&>div]:bg-card [&>div]:p-4 [&_strong]:font-display [&_strong]:text-3xl [&_strong]:font-medium [&_small]:text-base [&_small]:text-muted-foreground" style={{ transitionDelay: 'calc(var(--stagger-stagger) * 2)' }}>
+        <div className="grid! grid-cols-2 gap-3 sm:min-w-[400px] [&>div]:grid [&>div]:gap-2 [&>div]:rounded-lg [&>div]:border [&>div]:bg-card [&>div]:p-4 [&_strong]:font-display [&_strong]:text-3xl [&_strong]:font-medium [&_small]:text-base [&_small]:text-muted-foreground">
           <div>
             <span className="eyebrow">Resolvidos</span>
             <strong>
@@ -83,7 +81,7 @@ export default function Challenges() {
         </div>
       </header>
 
-      <div className="sticky top-(--nav-h) z-20 -mx-4 flex flex-wrap items-center justify-between gap-3 bg-background/85 px-4 py-4 backdrop-blur-md">
+      <div className="sticky top-(--nav-h) z-20 -mx-4 flex flex-wrap items-center justify-between gap-3 bg-background px-4 py-4">
         <Segmented
           label="Dificuldade"
           value={diff}
@@ -118,7 +116,7 @@ export default function Challenges() {
                 {g.items.filter((e) => statusOf(e.id) === 'solved').length}/{g.items.length} · {DIFFICULTY[g.d].xp} XP cada
               </span>
             </div>
-            <ul className="overflow-hidden rounded-xl border bg-card">
+            <ul className="overflow-hidden rounded-lg border bg-card">
               {g.items.map((e) => {
                 const st = statusOf(e.id)
                 return (

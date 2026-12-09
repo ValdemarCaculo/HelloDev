@@ -13,7 +13,6 @@ import NameModal from '../../components/progress/NameModal'
 import NotFound from '../NotFound/NotFound'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { Link } from 'react-router-dom'
-import { useShown } from '../../hooks/useShown'
 import { cn } from '@/lib/utils'
 
 export default function CourseDetails() {
@@ -24,7 +23,6 @@ export default function CourseDetails() {
   const toast = useToast()
   const navigate = useNavigate()
   const [askName, setAskName] = useState(false)
-  const shown = useShown([courseId])
 
   if (!course) return <NotFound title="Curso não encontrado" text="Este curso não existe ou mudou de endereço. Vê a lista completa de cursos." />
 
@@ -65,18 +63,18 @@ export default function CourseDetails() {
     <div className="wrap pt-8 pb-24">
       <Breadcrumbs items={[{ label: 'Cursos', to: '/cursos' }, { label: course.title }]} />
 
-      <header className={cn('t-stagger grid gap-10 border-b pt-8 pb-12 lg:grid-cols-[1fr_360px] lg:gap-16', shown && 'is-shown')}>
+      <header className="grid gap-10 border-b pt-8 pb-12 lg:grid-cols-[1fr_360px] lg:gap-16">
         <div className="grid content-start gap-5">
-          <div className="t-stagger-line flex! items-center gap-4">
+          <div className="flex! items-center gap-4">
             <LangMark language={course.language} size="lg" />
             <div className="grid gap-1">
               <span className="eyebrow">{CATEGORIES[course.category]}</span>
               <SourceLabel source={course.source} withLink />
             </div>
           </div>
-          <h1 className="t-stagger-line t-stagger-line--2 text-[clamp(2.2rem,1.5rem+2.8vw,3.8rem)] leading-[1.02] tracking-[-0.03em]">{course.title}</h1>
-          <p className="t-stagger-line max-w-[62ch] text-lg leading-relaxed text-muted-foreground" style={{ transitionDelay: 'calc(var(--stagger-stagger) * 2)' }}>{course.description}</p>
-          <dl className="t-stagger-line mt-2 grid! grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-4 [&>div]:grid [&>div]:gap-1 [&>div]:bg-card [&>div]:px-4 [&>div]:py-3 [&_dt]:eyebrow [&_dd]:inline-flex [&_dd]:items-center [&_dd]:gap-1.5 [&_dd]:text-sm" style={{ transitionDelay: 'calc(var(--stagger-stagger) * 3)' }}>
+          <h1 className="text-[clamp(1.9rem,1.4rem+1.8vw,2.8rem)] leading-tight">{course.title}</h1>
+          <p className="max-w-[62ch] text-lg leading-relaxed text-muted-foreground">{course.description}</p>
+          <dl className="mt-2 grid! grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-4 [&>div]:grid [&>div]:gap-1 [&>div]:bg-card [&>div]:px-4 [&>div]:py-3 [&_dt]:eyebrow [&_dd]:inline-flex [&_dd]:items-center [&_dd]:gap-1.5 [&_dd]:text-sm">
             <div>
               <dt>Nível</dt>
               <dd>
@@ -104,7 +102,7 @@ export default function CourseDetails() {
           </dl>
         </div>
 
-        <aside className="t-stagger-line grid content-start gap-5 self-start rounded-xl border bg-card p-6 lg:sticky lg:top-[calc(var(--nav-h)+24px)]" style={{ transitionDelay: 'calc(var(--stagger-stagger) * 3)' }} aria-label="Inscrição e progresso">
+        <aside className="grid content-start gap-5 self-start rounded-lg border bg-card p-6 lg:sticky lg:top-[calc(var(--nav-h)+24px)]" aria-label="Inscrição e progresso">
           {p.status !== 'novo' ? (
             <div className="grid gap-2">
               <div className="flex items-baseline justify-between text-sm text-muted-foreground">
@@ -172,7 +170,7 @@ export default function CourseDetails() {
             <section aria-labelledby="projeto">
               <h2 id="projeto" className="mb-5 text-2xl">Projeto do curso</h2>
               {course.projects.map((pr) => (
-                <div key={pr.title} className="grid grid-cols-[auto_1fr] gap-4 rounded-xl border border-brand-line bg-brand-soft p-5">
+                <div key={pr.title} className="grid grid-cols-[auto_1fr] gap-4 rounded-lg border border-brand-line bg-brand-soft p-5">
                   <span className="grid size-10 place-items-center rounded-md bg-card text-brand"><Hammer className="size-[18px]" aria-hidden /></span>
                   <div>
                     <strong className="block font-display text-lg font-medium">{pr.title}</strong>
@@ -184,7 +182,7 @@ export default function CourseDetails() {
           )}
         </div>
 
-        <aside className="grid content-start gap-8 [&_h2]:eyebrow [&_h2]:mb-3 [&_h2]:font-mono [&_h2]:tracking-[0.08em]">
+        <aside className="grid content-start gap-8 [&_h2]:mb-3 [&_h2]:text-sm [&_h2]:font-semibold">
           <section aria-labelledby="competencias">
             <h2 id="competencias">
               Competências

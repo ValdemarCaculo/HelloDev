@@ -7,7 +7,13 @@
 
 const reply = self.postMessage.bind(self)
 
-for (const key of ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'importScripts', 'indexedDB', 'caches', 'BroadcastChannel', 'Worker', 'SharedWorker', 'navigator', 'postMessage', 'close']) {
+for (const key of ['fetch', 'XMLHttpRequest',
+   'WebSocket', 'EventSource',
+    'importScripts', 'indexedDB',
+    'caches', 'BroadcastChannel',
+    'Worker', 'SharedWorker',
+    'navigator', 'postMessage',
+    'close']) {
   try {
     Object.defineProperty(self, key, { value: undefined, configurable: false, writable: false })
   } catch {
@@ -15,7 +21,7 @@ for (const key of ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'impor
   }
 }
 
-/* ── Formatação de valores para mostrar ao estudante ── */
+// Formatação de valores para mostrar ao estudante
 function format(value, depth = 0, seen = new WeakSet()) {
   if (value === null) return 'null'
   if (value === undefined) return 'undefined'
@@ -48,7 +54,7 @@ function formatResult(value) {
   return typeof value === 'string' ? `'${value}'` : format(value, 1)
 }
 
-/* ── Igualdade estrutural ── */
+// Igualdade estrutural
 function deepEqual(a, b) {
   if (Object.is(a, b)) return true
   if (typeof a === 'number' && typeof b === 'number') return Math.abs(a - b) < 1e-9
@@ -60,7 +66,7 @@ function deepEqual(a, b) {
   return ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && deepEqual(a[k], b[k]))
 }
 
-/* ── Linha do erro no código do estudante ── */
+// Linha do erro no código do estudante
 const LINE_RE = /(?:<anonymous>|Function|eval)[^:\n]*:(\d+):(\d+)/
 const lineOffset = (() => {
   try {

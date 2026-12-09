@@ -114,7 +114,6 @@ export default function Learning() {
 
   return (
     <div className="grid h-svh grid-rows-[56px_minmax(0,1fr)_64px] overflow-hidden bg-background">
-      {/* ───────── Barra superior ───────── */}
       <header className="flex items-center justify-between gap-3 border-b bg-card px-2 sm:px-3">
         <div className="flex min-w-0 items-center gap-1">
           <IconButton label="Voltar ao curso" onClick={() => navigate(`/cursos/${course.id}`, { viewTransition: true })} side="bottom">
@@ -175,7 +174,6 @@ export default function Learning() {
         {notesOpen && <NotesPanel course={course} lesson={lesson} onClose={() => setNotesOpen(false)} />}
       </div>
 
-      {/* ───────── Barra inferior ───────── */}
       <footer className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 border-t bg-card px-2 sm:px-3">
         <Button variant="ghost" icon={ArrowLeft} onClick={() => prev && go(prev)} disabled={!prev} className="max-w-full justify-self-start">
           <span className="hidden truncate sm:inline">{prev ? prev.title : 'Início do curso'}</span>
@@ -214,7 +212,6 @@ export default function Learning() {
         </Button>
       </footer>
 
-      {/* ───────── Gaveta mobile ───────── */}
       {isNarrow && (
         <Sheet open={drawer} onOpenChange={setDrawer}>
           <SheetContent side="left" className="w-[88vw] gap-0 overflow-y-auto bg-raised p-0 sm:max-w-sm">
@@ -230,7 +227,7 @@ export default function Learning() {
   )
 }
 
-/* ───────── Corpo da aula por tipo ───────── */
+// Corpo da aula por tipo
 function LessonBody({ course, lesson, onNext, nextLabel }) {
   const T = LESSON_TYPES[lesson.type]
   const related = course.lessonList.filter((l) => l.moduleId === lesson.moduleId && l.type === 'pratica' && l.id !== lesson.id)
@@ -253,7 +250,7 @@ function LessonBody({ course, lesson, onNext, nextLabel }) {
 
   const footer = related.length > 0 && (
     <section className="mt-4 border-t pt-8" aria-labelledby="praticar">
-      <h2 id="praticar" className="eyebrow mb-3 font-mono tracking-[0.08em]">
+      <h2 id="praticar" className="mb-3 text-sm font-semibold">
         Praticar este tema
       </h2>
       <ul className="grid gap-2">
@@ -302,7 +299,7 @@ function LessonBody({ course, lesson, onNext, nextLabel }) {
     return (
       <article key={lesson.id} className="td-reveal td-from-bottom mx-auto grid max-w-[720px] gap-8 px-5 pt-10 pb-24 sm:px-10">
         {header}
-        <aside className="grid gap-2 rounded-xl border border-warning/30 bg-warning-soft p-5" aria-label="Sobre a fonte">
+        <aside className="grid gap-2 rounded-lg border border-warning/30 bg-warning-soft p-5" aria-label="Sobre a fonte">
           <span className="eyebrow text-warning!">Conteúdo externo</span>
           <p>
             <strong className="font-semibold">{a.name}</strong>
@@ -332,7 +329,7 @@ function LessonBody({ course, lesson, onNext, nextLabel }) {
   )
 }
 
-/* ───────── Apontamentos ───────── */
+// Apontamentos
 function NotesPanel({ course, lesson, onClose }) {
   const { state, saveNote } = useProgress()
   const [text, setText] = useState(state.notes[lesson.id]?.text || '')

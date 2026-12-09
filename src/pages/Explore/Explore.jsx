@@ -10,10 +10,7 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import { Checkbox } from '../../components/ui/checkbox'
 import { Input } from '../../components/ui/input'
 import { CourseRow, LangMark, LevelMeter, SourceLabel } from '../../components/course/CourseBits'
-import SpotlightCard from '../../components/reactbits/SpotlightCard'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
-import { useShown } from '../../hooks/useShown'
-import { useTheme } from '../../hooks/useTheme'
 import { cn } from '@/lib/utils'
 
 const LANGS = [...new Set(courses.map((c) => c.language))]
@@ -43,8 +40,6 @@ export default function Explore() {
   const [params, setParams] = useSearchParams()
   const [sheet, setSheet] = useState(false)
   const searchRef = useRef(null)
-  const shown = useShown()
-  const theme = useTheme()
 
   const q = params.get('q') || ''
   const tab = params.get('ver') || 'todos'
@@ -138,12 +133,12 @@ export default function Explore() {
 
   return (
     <div className="wrap pt-12 pb-24">
-      <header className={cn('t-stagger grid gap-6 border-b pb-8 lg:grid-cols-[1fr_minmax(0,440px)] lg:items-end', shown && 'is-shown')}>
+      <header className="grid gap-6 border-b pb-8 lg:grid-cols-[1fr_minmax(0,440px)] lg:items-end">
         <div>
-          <h1 className="t-stagger-line text-[clamp(2.2rem,1.6rem+2.4vw,3.4rem)] leading-none">Cursos</h1>
-          <p className="t-stagger-line t-stagger-line--2 mt-3 max-w-[56ch] text-muted-foreground">{courses.length} cursos gratuitos — originais do Hello Dev e guias para material aberto de outros autores.</p>
+          <h1 className="text-[clamp(1.8rem,1.4rem+1.4vw,2.4rem)] leading-tight">Cursos</h1>
+          <p className="mt-3 max-w-[56ch] text-muted-foreground">{courses.length} cursos gratuitos — originais do Hello Dev e guias para material aberto de outros autores.</p>
         </div>
-        <label className="t-stagger-line relative flex items-center" style={{ transitionDelay: 'calc(var(--stagger-stagger) * 2)' }}>
+        <label className="relative flex items-center">
           <Search className="pointer-events-none absolute left-3.5 size-4 text-muted-foreground" aria-hidden />
           <span className="sr-only">Pesquisar cursos</span>
           <Input ref={searchRef} type="search" placeholder="Pesquisar por nome, linguagem ou competência" value={q} onChange={(e) => set('q', e.target.value)} className="h-12 bg-card pr-12 pl-10 text-[15px] [&::-webkit-search-cancel-button]:hidden" />
@@ -157,7 +152,7 @@ export default function Explore() {
         </label>
       </header>
 
-      <div className="sticky top-(--nav-h) z-20 -mx-4 flex flex-wrap items-center justify-between gap-3 bg-background/85 px-4 py-4 backdrop-blur-md">
+      <div className="sticky top-(--nav-h) z-20 -mx-4 flex flex-wrap items-center justify-between gap-3 bg-background px-4 py-4">
         <Segmented
           label="Estado dos cursos"
           value={tab}
@@ -185,7 +180,7 @@ export default function Explore() {
         </aside>
 
         <section aria-live="polite" aria-label="Resultados">
-          {spotlight && <Spotlight item={spotlight} state={state} theme={theme} />}
+          {spotlight && <Spotlight item={spotlight} state={state} />}
 
           {!browsing && (
             <p className="mb-2 font-mono text-[13px] text-muted-foreground">
@@ -268,14 +263,14 @@ function FilterGroup({ title, options, selected, onToggle }) {
   )
 }
 
-function Spotlight({ item, state, theme }) {
+function Spotlight({ item, state }) {
   const { course: c, p } = item
   const next = nextLesson(state, c)
   const resume = p.status === 'em-curso'
   return (
-    <SpotlightCard theme={theme} spotlightColor={theme === 'light' ? 'rgba(11,107,203,0.14)' : 'rgba(124,200,255,0.18)'} className="grid! gap-8 rounded-xl! border! border-border! bg-card! p-6! sm:p-8! md:grid-cols-[1fr_260px]">
+    <div className="grid gap-8 rounded-lg border bg-card p-6 sm:p-8 md:grid-cols-[1fr_260px]">
       <div className="grid content-start gap-4">
-        <span className="eyebrow text-brand!">{resume ? 'Continua onde ficaste' : 'Em destaque'}</span>
+        <span className="text-sm font-medium text-brand">{resume ? 'Continua onde ficaste' : 'Em destaque'}</span>
         <div className="flex items-center gap-4">
           <LangMark language={c.language} size="lg" />
           <h2 className="text-[clamp(1.6rem,1.2rem+1.4vw,2.2rem)] leading-tight">{c.title}</h2>
@@ -324,6 +319,6 @@ function Spotlight({ item, state, theme }) {
           Programa completo
         </Link>
       </div>
-    </SpotlightCard>
+    </div>
   )
 }
