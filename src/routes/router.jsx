@@ -56,4 +56,4 @@ export const router = createBrowserRouter([
       { path: '/desafios/:exerciseId', element: <Challenge /> },
     ],
   },
-])
+], { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' })

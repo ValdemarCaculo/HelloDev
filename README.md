@@ -8,6 +8,8 @@ npm run dev      # http://localhost:5180
 npm run build
 ```
 
+Publicado em https://valdemarcaculo.github.io/HelloDev/. Cada push para `main` faz o build e publica no GitHub Pages (`.github/workflows/deploy.yml`).
+
 ## O que está implementado
 
 | Área | Rota | Notas |
