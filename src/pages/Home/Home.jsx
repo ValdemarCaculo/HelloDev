@@ -286,12 +286,7 @@ export default function Home() {
         <div className="bg-grid absolute inset-0 -z-10" aria-hidden />
         <div className="wrap grid grid-cols-1 items-center gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:gap-16 lg:py-24">
           <div className="min-w-0 max-w-[600px]">
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand-line bg-brand-soft py-1 pr-3 pl-1.5 text-[13px] font-medium text-brand">
-              <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold text-primary-foreground">
-                <Sparkles className="size-3" aria-hidden /> Grátis
-              </span>
-              Aprende a programar no browser, sem instalar nada
-            </p>
+           
             <h1 className="mt-6 text-[clamp(2.4rem,1.6rem+3.2vw,4.1rem)] leading-[1.02]">
               Aulas curtas, simples e <span className="text-gradient">práticas.</span>
             </h1>
