@@ -45,8 +45,9 @@ Regras aplicadas: o conteúdo externo está sempre identificado (autor, tipo e d
 ## Design
 
 - **Componentes:** shadcn/ui (Radix) com Tailwind CSS v4. Os tokens de cor, tipografia e raio estão todos em `src/styles/index.css`, com tema claro e escuro.
-- **Cor:** branco e azul-tinta no modo claro, azul-noite no escuro, e um único azul para ações e ligações. Verde e vermelho só para o resultado dos testes.
-- **Tipografia:** IBM Plex Sans para o texto e IBM Plex Mono para código.
+- **Identidade "Oceano Digital":** neutros azul-noite / branco-gelo (60%), azul Hello como primária (30%), ciano e coral como acentos (10%). Cada secção tem uma cor e um ícone (Cursos azul, Trilhas ciano, Desafios coral, Painel verde), repetidos na navegação e nos cabeçalhos. Todo o texto cumpre contraste WCAG AA nos dois temas.
+- **Tipografia:** Sora nos títulos, IBM Plex Sans no texto e IBM Plex Mono no código e nos rótulos.
+- O diagnóstico, a lógica da paleta e a relação de cada decisão com os princípios de ergonomia estão em [DESIGN.md](DESIGN.md).
 - **Movimento:** só onde ajuda a perceber o que mudou (tabs, acordeões, toasts, o campo que abana quando há erro, o visto quando os testes passam). `prefers-reduced-motion` e a opção "Reduzido" do perfil desligam tudo.
 - **Ícones:** Lucide para a interface e os logótipos reais de cada tecnologia (react-icons) nos cursos.
 

@@ -11,6 +11,8 @@ import { Checkbox } from '../../components/ui/checkbox'
 import { Input } from '../../components/ui/input'
 import { CourseRow, LangMark, LevelMeter, SourceLabel } from '../../components/course/CourseBits'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
+import PageHeader from '../../components/navigation/PageHeader'
+import { SECTIONS } from '../../data/sections'
 import { cn } from '@/lib/utils'
 
 const LANGS = [...new Set(courses.map((c) => c.language))]
@@ -132,13 +134,9 @@ export default function Explore() {
   )
 
   return (
-    <div className="wrap pt-12 pb-24">
-      <header className="grid gap-6 border-b pb-8 lg:grid-cols-[1fr_minmax(0,440px)] lg:items-end">
-        <div>
-          <h1 className="text-[clamp(1.8rem,1.4rem+1.4vw,2.4rem)] leading-tight">Cursos</h1>
-          <p className="mt-3 max-w-[56ch] text-muted-foreground">{courses.length} cursos gratuitos — originais do Hello Dev e guias para material aberto de outros autores.</p>
-        </div>
-        <label className="relative flex items-center">
+    <>
+      <PageHeader section={SECTIONS.courses} eyebrow="Catálogo" title="Cursos" description={`${courses.length} cursos gratuitos — originais do Hello Dev e guias para material aberto de outros autores.`}>
+        <label className="relative flex items-center lg:w-[440px]">
           <Search className="pointer-events-none absolute left-3.5 size-4 text-muted-foreground" aria-hidden />
           <span className="sr-only">Pesquisar cursos</span>
           <Input ref={searchRef} type="search" placeholder="Pesquisar por nome, linguagem ou competência" value={q} onChange={(e) => set('q', e.target.value)} className="h-12 bg-card pr-12 pl-10 text-[15px] [&::-webkit-search-cancel-button]:hidden" />
@@ -150,7 +148,8 @@ export default function Explore() {
             <Kbd className="absolute right-3">/</Kbd>
           )}
         </label>
-      </header>
+      </PageHeader>
+      <div className="wrap pb-24">
 
       <div className="sticky top-(--nav-h) z-20 -mx-4 flex flex-wrap items-center justify-between gap-3 bg-background px-4 py-4">
         <Segmented
@@ -244,7 +243,8 @@ export default function Explore() {
           </SheetFooter>
         </SheetContent>
       </Sheet>
-    </div>
+      </div>
+    </>
   )
 }
 
@@ -268,7 +268,7 @@ function Spotlight({ item, state }) {
   const next = nextLesson(state, c)
   const resume = p.status === 'em-curso'
   return (
-    <div className="grid gap-8 rounded-lg border bg-card p-6 sm:p-8 md:grid-cols-[1fr_260px]">
+    <div className="grid gap-8 rounded-xl border bg-card p-6 sm:p-8 md:grid-cols-[1fr_260px]">
       <div className="grid content-start gap-4">
         <span className="text-sm font-medium text-brand">{resume ? 'Continua onde ficaste' : 'Em destaque'}</span>
         <div className="flex items-center gap-4">

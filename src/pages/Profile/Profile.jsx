@@ -92,7 +92,7 @@ export default function Profile() {
             </div>
           </div>
         )}
-        <div className="flex! items-center gap-5 rounded-lg border bg-card p-5">
+        <div className="flex! items-center gap-5 rounded-xl border bg-card p-5">
           <ProgressRing value={stats.levelProgress * 100} size={84} stroke={6} label={`Nível ${stats.level}`}>
             <span className="font-display text-2xl font-medium">{stats.level}</span>
           </ProgressRing>
@@ -191,7 +191,7 @@ export default function Profile() {
           Exercícios resolvidos <span className={COUNT}>{solved.length}</span>
         </h2>
         {solved.length ? (
-          <ul className="overflow-hidden rounded-lg border bg-card">
+          <ul className="overflow-hidden rounded-xl border bg-card">
             {solved.map(([id, r]) => {
               const ex = exerciseById[id]
               if (!ex) return null
@@ -217,7 +217,7 @@ export default function Profile() {
 
       <section aria-labelledby="prefs">
         <h2 id="prefs" className={H2}>Preferências</h2>
-        <div className="divide-y rounded-lg border bg-card [&>div]:flex [&>div]:flex-wrap [&>div]:items-center [&>div]:justify-between [&>div]:gap-4 [&>div]:p-5 [&_strong]:block [&_strong]:text-sm [&_strong]:font-semibold [&_p]:mt-0.5 [&_p]:text-[13px] [&_p]:text-muted-foreground">
+        <div className="divide-y rounded-xl border bg-card [&>div]:flex [&>div]:flex-wrap [&>div]:items-center [&>div]:justify-between [&>div]:gap-4 [&>div]:p-5 [&_strong]:block [&_strong]:text-sm [&_strong]:font-semibold [&_p]:mt-0.5 [&_p]:text-[13px] [&_p]:text-muted-foreground">
           <div>
             <div>
               <strong>Tamanho do texto no editor</strong>

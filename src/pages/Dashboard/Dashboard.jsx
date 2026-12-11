@@ -13,6 +13,7 @@ import { LESSON_TYPES } from '../../components/lesson/lessonMeta'
 import NameModal from '../../components/progress/NameModal'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { cn } from '@/lib/utils'
+import { SECTIONS } from '../../data/sections'
 
 function greeting() {
   const h = new Date().getHours()
@@ -90,7 +91,7 @@ export default function Dashboard() {
   const recs = recommend(state)
   const name = state.user.name
 
-  const panel = 'rounded-lg border bg-card p-5'
+  const panel = 'rounded-2xl border bg-card p-5 shadow-card sm:p-6'
   const panelHead = (id, title, link) => (
     <div className="mb-4 flex items-center justify-between gap-3">
       <h2 id={id} className="font-sans text-[15px] font-semibold tracking-normal">
@@ -104,11 +105,20 @@ export default function Dashboard() {
   const pct = next ? courseProgress(state, next.course) : null
 
   return (
-    <div className="wrap grid gap-6 pt-10 pb-24">
+    <div className="wrap relative isolate grid gap-6 pt-10 pb-24">
+      <div className="pointer-events-none absolute top-0 left-1/2 -z-10 h-[460px] w-screen -translate-x-1/2" aria-hidden>
+        <div className="bg-glow absolute inset-0" />
+        <div className="bg-grid absolute inset-0" />
+      </div>
       <header className="flex flex-wrap items-end justify-between gap-6 pb-2">
-        <div>
-          <p className="eyebrow first-letter:uppercase">{new Date().toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-          <h1 className="mt-2 text-[clamp(1.8rem,1.4rem+1.4vw,2.4rem)] leading-tight">
+        <div className="tone-dashboard">
+          <p className="eyebrow flex items-center gap-2.5 text-(--tone)">
+            <span className="icon-tile size-8">
+              <SECTIONS.dashboard.Icon className="size-4" aria-hidden />
+            </span>
+            <span className="first-letter:uppercase">{new Date().toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
+          </p>
+          <h1 className="mt-4 text-[clamp(2rem,1.5rem+1.8vw,3rem)] leading-[1.05]">
             {greeting()}
             {name ? `, ${name}` : ''}.
           </h1>
@@ -119,15 +129,18 @@ export default function Dashboard() {
           )}
         </div>
         {!isNew && (
-          <dl className="grid grid-cols-3 divide-x rounded-lg border bg-card">
+          <dl className="grid w-full grid-cols-3 gap-2 sm:w-auto sm:gap-3">
             {[
-              [Flame, 'Sequência', <><span className="text-[26px]">{stats.streak}</span> <small className="text-xs text-muted-foreground">{stats.streak === 1 ? 'dia' : 'dias'}</small></>, 'text-warning'],
-              [Zap, 'XP', <><span className="text-[26px]">{stats.xp.toLocaleString('pt-PT')}</span> <small className="text-xs text-muted-foreground">nível {stats.level}</small></>, 'text-brand'],
-              [Clock, 'Estudo', <span className="text-[26px]">{formatDuration(stats.totalMinutes)}</span>, 'text-muted-foreground'],
+              [Flame, 'Sequência', <><span className="text-[26px]">{stats.streak}</span> <small className="text-xs text-muted-foreground">{stats.streak === 1 ? 'dia' : 'dias'}</small></>, 'tone-challenges'],
+              [Zap, 'XP', <><span className="text-[26px]">{stats.xp.toLocaleString('pt-PT')}</span> <small className="text-xs text-muted-foreground">nível {stats.level}</small></>, 'tone-courses'],
+              [Clock, 'Estudo', <span className="text-[26px]">{formatDuration(stats.totalMinutes)}</span>, 'tone-tracks'],
             ].map(([I, l, v, c]) => (
-              <div key={l} className="px-4 py-3 sm:px-5">
-                <dt className={cn('inline-flex items-center gap-1.5 text-xs', c)}>
-                  <I className="size-3.5" aria-hidden /> {l}
+              <div key={l} className={cn(c, 'min-w-0 rounded-xl border bg-card/90 px-3 py-3 shadow-card backdrop-blur sm:min-w-[132px] sm:px-4')}>
+                <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                  <span className="icon-tile size-6">
+                    <I className="size-3.5" aria-hidden />
+                  </span>
+                  {l}
                 </dt>
                 <dd className="mt-1 flex items-baseline gap-1 font-display leading-none font-medium tabular-nums">{v}</dd>
               </div>
@@ -137,7 +150,9 @@ export default function Dashboard() {
       </header>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,1fr)]">
-        <div className="rounded-lg border bg-card p-6 sm:p-8">
+        <div className="relative isolate overflow-hidden rounded-2xl border border-brand-line bg-card p-6 shadow-float sm:p-8">
+          <span className="absolute inset-x-0 top-0 h-1 bg-[image:var(--grad-brand)]" aria-hidden />
+          <div className="pointer-events-none absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-(--glow-1) blur-3xl" aria-hidden />
           {next ? (
             <section aria-labelledby="proximo" className="grid gap-5">
               <div className="flex flex-wrap items-center justify-between gap-3">

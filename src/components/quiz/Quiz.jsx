@@ -54,7 +54,7 @@ export default function Quiz({ courseId, lessonId, questions, onNext, nextLabel 
                   {q.options.map((o, j) => {
                     const st = submitted ? (j === q.answer ? 'right' : j === chosen ? 'wrong' : undefined) : undefined
                     return (
-                      <label key={j} className={cn('lift group flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border bg-card px-4 py-3 text-[15px] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:disabled]:cursor-default has-[:disabled]:hover:translate-y-0', chosen === j && !st && 'border-brand-line bg-brand-soft', st === 'right' && 'border-success/50 bg-success-soft', st === 'wrong' && 'border-destructive/50 bg-danger-soft')}>
+                      <label key={j} className={cn('lift group flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border bg-card px-4 py-3 text-[15px] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:disabled]:cursor-default has-[:disabled]:hover:translate-y-0', chosen === j && !st && 'border-brand-line bg-brand-soft', st === 'right' && 'border-success/50 bg-success-soft', st === 'wrong' && 'border-destructive/50 bg-danger-soft')}>
                         <input className="sr-only" type="radio" name={`${lessonId}-${i}`} checked={chosen === j} onChange={() => setAnswers((a) => ({ ...a, [i]: j }))} />
                         <span className={cn('grid size-[18px] flex-none place-items-center rounded-full border-2 transition-colors', chosen === j ? 'border-primary' : 'border-input')} aria-hidden>
                           <span className={cn('size-2 rounded-full bg-primary transition-transform duration-(--duration-fast) ease-(--ease-bounce)', chosen === j ? 'scale-100' : 'scale-0')} />

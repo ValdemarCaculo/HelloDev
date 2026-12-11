@@ -17,7 +17,7 @@ export function ResourceList({ ids }) {
     <ul className="my-6 grid gap-2">
       {items.map((r) => (
         <li key={r.id}>
-          <a href={r.url} target="_blank" rel="noreferrer noopener" className="lift group grid grid-cols-[auto_1fr_auto] items-center gap-4 rounded-lg border bg-card p-4 hover:border-brand-line">
+          <a href={r.url} target="_blank" rel="noreferrer noopener" className="lift group grid grid-cols-[auto_1fr_auto] items-center gap-4 rounded-xl border bg-card p-4 hover:border-brand-line">
             <span className="rounded-sm border px-2 py-0.5 font-mono text-[11px] text-muted-foreground uppercase">{r.kind}</span>
             <span className="min-w-0">
               <strong className="block text-[15px] font-semibold">{r.title}</strong>

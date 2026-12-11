@@ -256,7 +256,7 @@ function LessonBody({ course, lesson, onNext, nextLabel }) {
       <ul className="grid gap-2">
         {related.map((l) => (
           <li key={l.id}>
-            <Link to={`/aprender/${course.id}/${l.id}`} className="lift group grid grid-cols-[1fr_auto_auto] items-center gap-4 rounded-lg border bg-card px-4 py-3 hover:border-brand-line" viewTransition>
+            <Link to={`/aprender/${course.id}/${l.id}`} className="lift group grid grid-cols-[1fr_auto_auto] items-center gap-4 rounded-xl border bg-card px-4 py-3 hover:border-brand-line" viewTransition>
               <span className="font-medium">{l.title}</span>
               <small className="font-mono text-xs text-muted-foreground">{l.exercise ? `${l.exercise.difficulty === 'avancado' ? 'Avançado' : l.exercise.difficulty === 'intermedio' ? 'Intermédio' : 'Iniciante'} · ${l.duration} min` : ''}</small>
               <ArrowRight className="size-4 text-faint transition-colors group-hover:text-brand" aria-hidden />
@@ -269,8 +269,8 @@ function LessonBody({ course, lesson, onNext, nextLabel }) {
 
   if (lesson.type === 'conceito') {
     return (
-      <div key={lesson.id} className="td-reveal td-from-bottom grid min-h-full lg:grid-cols-[minmax(0,1fr)_minmax(380px,0.9fr)]">
-        <article className="grid w-full max-w-[680px] content-start gap-8 justify-self-end px-5 pt-10 pb-24 sm:px-10">
+      <div key={lesson.id} className="td-reveal td-from-bottom grid min-h-full grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(380px,0.9fr)]">
+        <article className="grid w-full max-w-[680px] grid-cols-[minmax(0,1fr)] content-start gap-8 justify-self-end px-5 pt-10 pb-24 sm:px-10">
           {header}
           <div>
             <Blocks blocks={lesson.blocks} />
@@ -286,7 +286,7 @@ function LessonBody({ course, lesson, onNext, nextLabel }) {
 
   if (lesson.type === 'quiz') {
     return (
-      <article key={lesson.id} className="td-reveal td-from-bottom mx-auto grid max-w-[720px] gap-8 px-5 pt-10 pb-24 sm:px-10">
+      <article key={lesson.id} className="td-reveal td-from-bottom mx-auto grid max-w-[720px] grid-cols-[minmax(0,1fr)] gap-8 px-5 pt-10 pb-24 sm:px-10">
         {header}
         <p className="-mt-4 text-muted-foreground">Verificação rápida. Responde a todas e vê as explicações — erra à vontade, o objetivo é perceber.</p>
         <Quiz courseId={course.id} lessonId={lesson.id} questions={lesson.quiz} onNext={onNext} nextLabel={nextLabel} />
@@ -297,7 +297,7 @@ function LessonBody({ course, lesson, onNext, nextLabel }) {
   if (lesson.type === 'externa') {
     const a = authors[lesson.source]
     return (
-      <article key={lesson.id} className="td-reveal td-from-bottom mx-auto grid max-w-[720px] gap-8 px-5 pt-10 pb-24 sm:px-10">
+      <article key={lesson.id} className="td-reveal td-from-bottom mx-auto grid max-w-[720px] grid-cols-[minmax(0,1fr)] gap-8 px-5 pt-10 pb-24 sm:px-10">
         {header}
         <aside className="grid gap-2 rounded-lg border border-warning/30 bg-warning-soft p-5" aria-label="Sobre a fonte">
           <span className="eyebrow text-warning!">Conteúdo externo</span>
@@ -319,7 +319,7 @@ function LessonBody({ course, lesson, onNext, nextLabel }) {
   }
 
   return (
-    <article key={lesson.id} className="td-reveal td-from-bottom mx-auto grid max-w-[720px] gap-8 px-5 pt-10 pb-24 sm:px-10">
+    <article key={lesson.id} className="td-reveal td-from-bottom mx-auto grid max-w-[720px] grid-cols-[minmax(0,1fr)] gap-8 px-5 pt-10 pb-24 sm:px-10">
       {header}
       <div>
         <Blocks blocks={lesson.blocks} />

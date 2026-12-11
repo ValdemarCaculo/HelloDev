@@ -9,7 +9,7 @@ import { IconButton, ProgressBar, Tag } from '../ui'
 import { cn } from '@/lib/utils'
 
 // Ícone de cada tecnologia, na cor da marca
-const LANGS = {
+export const LANGS = {
   JavaScript: { Icon: SiJavascript, color: '#F7DF1E' },
   HTML: { Icon: SiHtml5, color: '#E34F26' },
   Git: { Icon: SiGit, color: '#F05032' },
@@ -22,7 +22,11 @@ export function LangMark({ language, size = 'md', className }) {
   const l = LANGS[language]
   const [box, icon] = SIZES[size] || SIZES.md
   return (
-    <span className={cn('inline-grid flex-none place-items-center rounded-md border bg-raised', box, className)} title={language}>
+    <span
+      className={cn('inline-grid flex-none place-items-center rounded-lg border', box, className)}
+      style={l ? { background: `color-mix(in oklab, ${l.color} 12%, var(--card))`, borderColor: `color-mix(in oklab, ${l.color} 30%, var(--border))` } : undefined}
+      title={language}
+    >
       {l ? <l.Icon className={icon} style={{ color: l.color }} aria-hidden /> : <span className="font-mono text-[10px]">{language}</span>}
       <span className="sr-only">{language}</span>
     </span>
@@ -127,7 +131,7 @@ export function CourseRow({ course }) {
 /* Bloco compacto para recomendações */
 export function CourseMini({ course, reason, className }) {
   return (
-    <Link to={`/cursos/${course.id}`} className={cn('lift group flex items-center gap-3 rounded-lg border bg-card p-3 hover:border-brand-line', className)} viewTransition>
+    <Link to={`/cursos/${course.id}`} className={cn('lift group flex items-center gap-3 rounded-xl border bg-card p-3 hover:border-brand-line', className)} viewTransition>
       <LangMark language={course.language} size="sm" />
       <div className="min-w-0 flex-1">
         <strong className="block truncate text-sm font-semibold">{course.title}</strong>

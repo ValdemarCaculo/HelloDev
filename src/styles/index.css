@@ -3,62 +3,99 @@
 @import "./transitions.css" layer(components);
 
 /*
-  Hello Dev — tokens de cor, tipografia e raio.
-  Tema escuro por omissão; [data-theme="light"] troca os valores.
+  Hello Dev — identidade visual "Oceano Digital"
+
+  Lógica da paleta (regra 60 · 30 · 10):
+  · 60% neutros "tinta" — fundos e superfícies azul-noite (escuro) ou
+    branco-gelo (claro). Levemente azulados para pertencerem à marca.
+  · 30% azul Hello (primária) — estrutura, navegação, botões e links.
+  · 10% acentos: ciano (secundária, análoga ao azul: tecnologia, trilhas,
+    informação) e coral (complementar do azul: energia, desafios,
+    conquistas). O coral aparece pouco, para chamar a atenção quando conta.
+  Cores semânticas (sucesso, aviso, erro) são independentes da marca.
+  Todo o texto cumpre contraste WCAG AA nos dois temas.
 */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
   color-scheme: dark;
-  --radius: 0.5rem;
+  --radius: 0.625rem;
 
-  --background: #0f1722;
-  --foreground: #e8edf4;
-  --card: #151f2c;
-  --card-foreground: #e8edf4;
-  --popover: #18232f;
-  --popover-foreground: #e8edf4;
-  --primary: #7fb0ff;
-  --primary-foreground: #0b1320;
-  --secondary: #1c2836;
-  --secondary-foreground: #e8edf4;
-  --muted: #18222e;
-  --muted-foreground: #9aa8b9;
-  --accent: #1e2a39;
-  --accent-foreground: #e8edf4;
-  --destructive: #ff8a7a;
-  --border: #253243;
-  --input: #2e3d50;
-  --ring: #7fb0ff;
+  /* Neutros "tinta" (escuro) */
+  --background: #0b1121;
+  --foreground: #eaf0fa;
+  --card: #111a2e;
+  --card-foreground: #eaf0fa;
+  --popover: #141f36;
+  --popover-foreground: #eaf0fa;
+  --secondary: #17223b;
+  --secondary-foreground: #eaf0fa;
+  --muted: #141e34;
+  --muted-foreground: #9daac4;
+  --accent: #19253f;
+  --accent-foreground: #eaf0fa;
+  --border: #22304d;
+  --input: #2c3c5e;
+  --raised: #0e1628;
+  --surface-2: #16213a;
+  --surface-3: #1e2b48;
+  --faint: #7d8dad;
+  --overlay: rgb(4 8 20 / 0.72);
+  --nav-bg: rgb(11 17 33 / 0.82);
 
-  --brand: #7fb0ff;
-  --brand-soft: rgb(127 176 255 / 0.1);
-  --brand-line: rgb(127 176 255 / 0.3);
-  --success: #5cc99a;
-  --success-soft: rgb(92 201 154 / 0.1);
-  --warning: #e9b949;
-  --warning-soft: rgb(233 185 73 / 0.1);
-  --danger-soft: rgb(255 138 122 / 0.1);
-  --raised: #121b26;
-  --surface-2: #1a2531;
-  --surface-3: #233041;
-  --faint: #74859a;
-  --overlay: rgb(5 10 18 / 0.7);
-  --nav-bg: rgb(15 23 34 / 0.94);
+  /* Primária: azul Hello */
+  --primary: #6b98ff;
+  --primary-foreground: #06112e;
+  --ring: #6b98ff;
+  --brand: #6b98ff;
+  --brand-strong: #8fb2ff;
+  --brand-soft: rgb(107 152 255 / 0.12);
+  --brand-line: rgb(107 152 255 / 0.34);
 
-  --syn-keyword: #8fb8ff;
-  --syn-string: #9fd8b8;
-  --syn-number: #f0b77a;
-  --syn-comment: #6c7d92;
-  --syn-fn: #e8edf4;
-  --syn-prop: #b9c6d6;
-  --syn-tag: #8fb8ff;
-  --syn-punct: #7d8ca0;
-  --editor-active: rgb(127 176 255 / 0.04);
-  --editor-sel: rgb(127 176 255 / 0.22);
-  --editor-bracket: rgb(127 176 255 / 0.14);
-  --editor-bracket-line: rgb(127 176 255 / 0.45);
+  /* Secundária: ciano (análoga) */
+  --cyan: #3ad3e3;
+  --cyan-soft: rgb(58 211 227 / 0.12);
+  --cyan-line: rgb(58 211 227 / 0.32);
+
+  /* Destaque: coral (complementar) */
+  --coral: #ff9466;
+  --coral-soft: rgb(255 148 102 / 0.12);
+  --coral-line: rgb(255 148 102 / 0.34);
+
+  /* Semânticas */
+  --success: #3dd39b;
+  --success-soft: rgb(61 211 155 / 0.12);
+  --warning: #f5c451;
+  --warning-soft: rgb(245 196 81 / 0.12);
+  --destructive: #ff7a8a;
+  --danger-soft: rgb(255 122 138 / 0.12);
+
+  /* Gradiente da marca: só em momentos de identidade (logo, título, CTA, progresso) */
+  --grad-brand: linear-gradient(120deg, #6b98ff 0%, #3ad3e3 100%);
+  --grad-text: linear-gradient(100deg, #8fb2ff 0%, #3ad3e3 90%);
+  --glow-1: rgb(61 114 255 / 0.28);
+  --glow-2: rgb(18 181 200 / 0.18);
+  --grid-line: rgb(157 170 196 / 0.07);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 10px 28px -12px rgb(0 0 0 / 0.55);
+  --shadow-lg: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 70px -28px rgb(0 0 0 / 0.75);
+  --shadow-primary: 0 8px 22px -8px rgb(107 152 255 / 0.55);
+
+  /* Sintaxe */
+  --syn-keyword: #8fb2ff;
+  --syn-string: #6fe0c0;
+  --syn-number: #ffb08a;
+  --syn-comment: #6f80a1;
+  --syn-fn: #eaf0fa;
+  --syn-prop: #b8c6e0;
+  --syn-tag: #5fd8e8;
+  --syn-punct: #8090ae;
+  --editor-active: rgb(107 152 255 / 0.05);
+  --editor-sel: rgb(107 152 255 / 0.24);
+  --editor-bracket: rgb(107 152 255 / 0.16);
+  --editor-bracket-line: rgb(107 152 255 / 0.5);
 
   --tabs-bar-bg: var(--muted);
   --tabs-pill-bg: var(--surface-3);
@@ -67,70 +104,110 @@
   --shimmer-base: var(--muted-foreground);
   --shimmer-highlight: var(--foreground);
 
-  --nav-h: 60px;
+  --nav-h: 64px;
+}
+
+/* Cor de identidade de cada secção do site (navegação, cabeçalhos, ícones) */
+:root, [data-theme="light"] {
+  --tone-courses: var(--brand);
+  --tone-courses-soft: var(--brand-soft);
+  --tone-tracks: var(--cyan);
+  --tone-tracks-soft: var(--cyan-soft);
+  --tone-challenges: var(--coral);
+  --tone-challenges-soft: var(--coral-soft);
+  --tone-dashboard: var(--success);
+  --tone-dashboard-soft: var(--success-soft);
+  --tone-profile: var(--brand);
+  --tone-profile-soft: var(--brand-soft);
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --background: #ffffff;
-  --foreground: #0f1d2e;
+  --background: #f6f8fc;
+  --foreground: #0d1730;
   --card: #ffffff;
-  --card-foreground: #0f1d2e;
+  --card-foreground: #0d1730;
   --popover: #ffffff;
-  --popover-foreground: #0f1d2e;
-  --primary: #1d5bd8;
+  --popover-foreground: #0d1730;
+  --secondary: #eef2f9;
+  --secondary-foreground: #0d1730;
+  --muted: #eef2f9;
+  --muted-foreground: #47556f;
+  --accent: #e9effa;
+  --accent-foreground: #0d1730;
+  --border: #dce3ee;
+  --input: #c9d3e3;
+  --raised: #fbfcfe;
+  --surface-2: #eef2f9;
+  --surface-3: #e2e8f3;
+  --faint: #5f6c88;
+  --overlay: rgb(13 23 48 / 0.42);
+  --nav-bg: rgb(246 248 252 / 0.85);
+
+  --primary: #2556e8;
   --primary-foreground: #ffffff;
-  --secondary: #eef2f8;
-  --secondary-foreground: #0f1d2e;
-  --muted: #f3f6fa;
-  --muted-foreground: #4b5b70;
-  --accent: #eaf0f9;
-  --accent-foreground: #0f1d2e;
-  --destructive: #c23b2c;
-  --border: #dfe5ee;
-  --input: #cdd6e3;
-  --ring: #1d5bd8;
+  --ring: #2556e8;
+  --brand: #2556e8;
+  --brand-strong: #1d47c9;
+  --brand-soft: #eaf0ff;
+  --brand-line: #bccdf8;
 
-  --brand: #1d5bd8;
-  --brand-soft: #eef3fe;
-  --brand-line: #bccdf3;
-  --success: #17805a;
-  --success-soft: rgb(23 128 90 / 0.08);
+  --cyan: #0b7686;
+  --cyan-soft: #e3f7f9;
+  --cyan-line: #a6e1e8;
+
+  --coral: #b5461c;
+  --coral-soft: #fff0e8;
+  --coral-line: #f7c4ad;
+
+  --success: #0b7550;
+  --success-soft: #e5f6ef;
   --warning: #8a5a00;
-  --warning-soft: rgb(233 185 73 / 0.16);
-  --danger-soft: rgb(194 59 44 / 0.07);
-  --raised: #f6f8fb;
-  --surface-2: #f0f3f8;
-  --surface-3: #e3e9f2;
-  --faint: #677689;
-  --overlay: rgb(15 29 46 / 0.4);
-  --nav-bg: rgb(255 255 255 / 0.95);
+  --warning-soft: #fdf3dc;
+  --destructive: #c42f45;
+  --danger-soft: #fdebee;
 
-  --syn-keyword: #1d4fc4;
-  --syn-string: #1a7048;
-  --syn-number: #a1520f;
-  --syn-comment: #6b7a8c;
-  --syn-fn: #0f1d2e;
-  --syn-prop: #34465e;
-  --syn-tag: #1d4fc4;
-  --syn-punct: #5f6f83;
-  --editor-active: rgb(29 91 216 / 0.04);
-  --editor-sel: rgb(29 91 216 / 0.16);
-  --editor-bracket: rgb(29 91 216 / 0.12);
-  --editor-bracket-line: rgb(29 91 216 / 0.4);
+  --grad-brand: linear-gradient(120deg, #2556e8 0%, #12a5b8 100%);
+  --grad-text: linear-gradient(100deg, #2556e8 0%, #0b8a9c 90%);
+  --glow-1: rgb(61 114 255 / 0.16);
+  --glow-2: rgb(18 181 200 / 0.14);
+  --grid-line: rgb(13 23 48 / 0.05);
+
+  --shadow-sm: 0 1px 2px rgb(13 23 48 / 0.06);
+  --shadow-md: 0 1px 2px rgb(13 23 48 / 0.04), 0 10px 26px -14px rgb(13 23 48 / 0.18);
+  --shadow-lg: 0 2px 4px rgb(13 23 48 / 0.04), 0 30px 60px -30px rgb(13 23 48 / 0.28);
+  --shadow-primary: 0 8px 20px -8px rgb(37 86 232 / 0.5);
+
+  --syn-keyword: #1d4fd8;
+  --syn-string: #0b7550;
+  --syn-number: #a8480f;
+  --syn-comment: #5f6c88;
+  --syn-fn: #0d1730;
+  --syn-prop: #34466a;
+  --syn-tag: #0b7686;
+  --syn-punct: #5f6c88;
+  --editor-active: rgb(37 86 232 / 0.045);
+  --editor-sel: rgb(37 86 232 / 0.16);
+  --editor-bracket: rgb(37 86 232 / 0.12);
+  --editor-bracket-line: rgb(37 86 232 / 0.4);
 
   --tabs-pill-bg: #ffffff;
 }
 
 @theme inline {
   --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora Variable", "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  --shadow-card: var(--shadow-md);
+  --shadow-float: var(--shadow-lg);
+  --shadow-glow: var(--shadow-primary);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -152,6 +229,13 @@
   --color-ring: var(--ring);
 
   --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-cyan: var(--cyan);
+  --color-cyan-soft: var(--cyan-soft);
+  --color-cyan-line: var(--cyan-line);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-coral-line: var(--coral-line);
   --color-brand-soft: var(--brand-soft);
   --color-brand-line: var(--brand-line);
   --color-success: var(--success);
@@ -183,9 +267,11 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
+  h1 { font-weight: 650; letter-spacing: -0.035em; }
+  h2 { letter-spacing: -0.03em; }
   p {
     text-wrap: pretty;
   }
@@ -200,11 +286,20 @@
 
 /* Rótulo curto por cima de um título ou valor */
 @utility eyebrow {
-  font-family: var(--font-sans);
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--muted-foreground);
+}
+
+/* Texto com o gradiente da marca (só em títulos de identidade) */
+@utility text-gradient {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @layer components {
@@ -235,6 +330,55 @@
   .press:active {
     transform: translateY(1px);
   }
+
+  /* Card interativo: levanta 2px, ganha sombra e a cor da secção na borda */
+  .card-interactive {
+    transition:
+      transform var(--duration-fast) var(--ease-smooth-out),
+      box-shadow var(--duration-fast) var(--ease-smooth-out),
+      border-color var(--duration-fast) ease,
+      background-color var(--duration-fast) ease;
+  }
+  @media (hover: hover) {
+    .card-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: color-mix(in oklab, var(--tone, var(--brand)) 45%, var(--border));
+    }
+  }
+
+  /* Fundo de grelha subtil, desvanece nas margens */
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 80%);
+  }
+
+  /* Brilho de fundo com as duas cores da marca */
+  .bg-glow {
+    background:
+      radial-gradient(40rem 26rem at 85% -10%, var(--glow-1), transparent 70%),
+      radial-gradient(30rem 22rem at 0% 10%, var(--glow-2), transparent 70%);
+  }
+
+  /* Ícone em mosaico, na cor da secção (--tone) */
+  .icon-tile {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    border-radius: calc(var(--radius) + 2px);
+    color: var(--tone, var(--brand));
+    background: color-mix(in oklab, var(--tone, var(--brand)) 14%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tone, var(--brand)) 28%, transparent);
+  }
+
+  .tone-courses { --tone: var(--tone-courses); }
+  .tone-tracks { --tone: var(--tone-tracks); }
+  .tone-challenges { --tone: var(--tone-challenges); }
+  .tone-dashboard { --tone: var(--tone-dashboard); }
+  .tone-profile { --tone: var(--tone-profile); }
 }
 
 /* Transição entre páginas: só um cruzamento rápido */

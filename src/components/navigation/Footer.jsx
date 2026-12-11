@@ -29,15 +29,17 @@ const COLS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t">
+    <footer className="relative border-t bg-raised">
+      <span className="absolute inset-x-0 -top-px h-px bg-[image:var(--grad-brand)] opacity-60" aria-hidden />
       <div className="wrap grid gap-12 py-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="grid content-start gap-4">
           <Logo />
-          <p className="max-w-[34ch] text-sm text-muted-foreground">Cursos de programação em português. O progresso fica guardado neste browser.</p>
+          <p className="max-w-[34ch] text-sm leading-relaxed text-muted-foreground">Cursos de programação em português. O progresso fica guardado neste browser.</p>
+          <p className="eyebrow text-[11px]">Projeto académico · Sistemas de Informação e Multimédia</p>
         </div>
         {COLS.map((c) => (
           <nav key={c.title} aria-label={c.title} className="grid content-start gap-1">
-            <span className="mb-2 text-sm font-semibold">{c.title}</span>
+            <span className="eyebrow mb-2 text-foreground">{c.title}</span>
             {c.links.map(([label, to]) =>
               to.startsWith('http') ? (
                 <a key={to} href={to} target="_blank" rel="noreferrer noopener" className="w-fit py-1.5 text-sm text-muted-foreground hover:text-foreground hover:underline underline-offset-4">

@@ -35,7 +35,7 @@ export default function ModuleList({ course }) {
           </button>
         )}
       </div>
-      <ol className="overflow-hidden rounded-lg border bg-card">
+      <ol className="overflow-hidden rounded-xl border bg-card">
         {course.modules.map((m, i) => {
           const done = m.lessons.filter((l) => isLessonDone(state, l)).length
           const isOpen = open.has(m.id)

@@ -5,6 +5,8 @@ import { exercises, DIFFICULTY, KIND, TOPICS, xpFor } from '../../data/exercises
 import { useProgress } from '../../context/ProgressContext'
 import { Button, Dropdown, EmptyState, ProgressBar, Segmented } from '../../components/ui'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
+import PageHeader from '../../components/navigation/PageHeader'
+import { SECTIONS } from '../../data/sections'
 import StatusMark from '../../components/reactbits/StatusMark'
 import { cn } from '@/lib/utils'
 
@@ -55,13 +57,9 @@ export default function Challenges() {
   const filtered = diff !== 'todos' || status !== 'todos' || topic !== 'todos' || kind !== 'todos' || lang !== 'todos'
 
   return (
-    <div className="wrap pt-12 pb-24">
-      <header className="grid gap-8 border-b pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div>
-          <h1 className="text-[clamp(1.8rem,1.4rem+1.4vw,2.4rem)] leading-tight">Desafios</h1>
-          <p className="mt-3 max-w-[56ch] text-muted-foreground">Exercícios independentes para treinar. Cada um tem enunciado, exemplos, testes e uma solução explicada.</p>
-        </div>
-        <div className="grid! grid-cols-2 gap-3 sm:min-w-[400px] [&>div]:grid [&>div]:gap-2 [&>div]:rounded-lg [&>div]:border [&>div]:bg-card [&>div]:p-4 [&_strong]:font-display [&_strong]:text-3xl [&_strong]:font-medium [&_small]:text-base [&_small]:text-muted-foreground">
+    <>
+      <PageHeader section={SECTIONS.challenges} eyebrow="Treino livre" title="Desafios" description="Exercícios independentes para treinar. Cada um tem enunciado, exemplos, testes e uma solução explicada.">
+        <div className="grid! grid-cols-2 gap-3 sm:min-w-[400px] [&>div]:grid [&>div]:gap-2 [&>div]:rounded-xl [&>div]:border [&>div]:bg-card/80 [&>div]:p-4 [&>div]:shadow-card [&>div]:backdrop-blur [&_strong]:font-display [&_strong]:text-3xl [&_strong]:font-medium [&_small]:text-base [&_small]:text-muted-foreground">
           <div>
             <span className="eyebrow">Resolvidos</span>
             <strong>
@@ -79,7 +77,8 @@ export default function Challenges() {
             <ProgressBar value={(earned / available) * 100} label="XP dos desafios" />
           </div>
         </div>
-      </header>
+      </PageHeader>
+      <div className="wrap pb-24">
 
       <div className="sticky top-(--nav-h) z-20 -mx-4 flex flex-wrap items-center justify-between gap-3 bg-background px-4 py-4">
         <Segmented
@@ -116,7 +115,7 @@ export default function Challenges() {
                 {g.items.filter((e) => statusOf(e.id) === 'solved').length}/{g.items.length} · {DIFFICULTY[g.d].xp} XP cada
               </span>
             </div>
-            <ul className="overflow-hidden rounded-lg border bg-card">
+            <ul className="overflow-hidden rounded-xl border bg-card">
               {g.items.map((e) => {
                 const st = statusOf(e.id)
                 return (
@@ -143,6 +142,7 @@ export default function Challenges() {
           </section>
         ))
       )}
-    </div>
+      </div>
+    </>
   )
 }

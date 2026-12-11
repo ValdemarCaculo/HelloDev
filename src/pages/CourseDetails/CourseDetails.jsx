@@ -60,7 +60,12 @@ export default function CourseDetails() {
     )
 
   return (
-    <div className="wrap pt-8 pb-24">
+    <div className="wrap relative isolate pt-8 pb-24">
+      {/* fundo do topo: brilho da marca e grelha, de ponta a ponta do ecrã */}
+      <div className="pointer-events-none absolute top-0 left-1/2 -z-10 h-[560px] w-screen -translate-x-1/2" aria-hidden>
+        <div className="bg-glow absolute inset-0" />
+        <div className="bg-grid absolute inset-0" />
+      </div>
       <Breadcrumbs items={[{ label: 'Cursos', to: '/cursos' }, { label: course.title }]} />
 
       <header className="grid gap-10 border-b pt-8 pb-12 lg:grid-cols-[1fr_360px] lg:gap-16">
@@ -102,7 +107,7 @@ export default function CourseDetails() {
           </dl>
         </div>
 
-        <aside className="grid content-start gap-5 self-start rounded-lg border bg-card p-6 lg:sticky lg:top-[calc(var(--nav-h)+24px)]" aria-label="Inscrição e progresso">
+        <aside className="grid content-start gap-5 self-start rounded-2xl border bg-card/90 p-6 shadow-float backdrop-blur lg:sticky lg:top-[calc(var(--nav-h)+24px)]" aria-label="Inscrição e progresso">
           {p.status !== 'novo' ? (
             <div className="grid gap-2">
               <div className="flex items-baseline justify-between text-sm text-muted-foreground">
@@ -153,7 +158,7 @@ export default function CourseDetails() {
             <h2 id="objetivos" className="mb-5 text-2xl">O que vais aprender</h2>
             <ul className="grid gap-3 sm:grid-cols-2">
               {course.objectives.map((o) => (
-                <li key={o} className="flex gap-3 rounded-lg border bg-card p-4 text-[15px] leading-snug">
+                <li key={o} className="flex gap-3 rounded-xl border bg-card p-4 text-[15px] leading-snug">
                   <Check className="mt-0.5 size-4 flex-none text-brand" aria-hidden />
                   {o}
                 </li>

@@ -30,8 +30,13 @@ export default function HeroDemo() {
   const firstFail = res?.results.find((r) => !r.pass)
 
   return (
-    <div className="overflow-hidden rounded-lg border bg-card shadow-sm" aria-label="Demonstração interativa do playground">
-      <div className="flex h-10 items-center gap-3 border-b bg-raised px-3.5">
+    <div className="overflow-hidden rounded-xl border bg-card shadow-float" aria-label="Demonstração interativa do playground">
+      <div className="flex h-11 items-center gap-3 border-b bg-raised px-4">
+        <span className="flex gap-1.5" aria-hidden>
+          <span className="size-2.5 rounded-full bg-[#ff6b6b]/80" />
+          <span className="size-2.5 rounded-full bg-[#f5c451]/80" />
+          <span className="size-2.5 rounded-full bg-[#3dd39b]/80" />
+        </span>
         <span className="truncate text-xs text-muted-foreground">
           JavaScript Essencial <span className="text-faint">/</span> A primeira função
         </span>
